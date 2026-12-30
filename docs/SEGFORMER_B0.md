@@ -1,0 +1,71 @@
+# SegFormer-B0 theo pipeline U-Net++ của QA
+
+Phần này được phát triển từ `train_unetpp.py`, `predict_3d.py`, `train_config.yaml`
+và notebook `A_02_train_unetpp.ipynb` ở commit `9794cf7` của nhóm.
+Đây là code thí nghiệm, chưa có kết quả huấn luyện trên dữ liệu thật.
+
+## Tương ứng với code của QA
+
+| File của QA | File SegFormer-B0 |
+| --- | --- |
+| `src/models/unetpp.py` | `src/models/segformer.py` |
+| `src/train/train_unetpp.py` | `src/train/train_segformer.py` |
+| `src/train/predict_3d.py` | `src/train/predict_segformer.py` |
+| `configs/train_config.yaml` | `configs/train_segformer_b0.yaml` |
+| `notebooks/A_02_train_unetpp.ipynb` | `notebooks/B_train_segformer_b0.ipynb` |
+
+Train/predict giữ luồng xử lý của QA. Dùng trực tiếp `BraTS2DDataset`,
+`prepare_mmap_cache` và `SoftDiceBCELoss` hiện có. Giữ cách lấy mẫu lát,
+augmentation, AdamW, CosineAnnealingLR, AMP và lựa chọn checkpoint theo val Dice.
+Code mới ghi đủ lịch sử của epoch dừng sớm và từ chối ghi đè thư mục train đã có file.
+
+## Điểm riêng của SegFormer
+
+- Encoder `nvidia/mit-b0` pretrained ImageNet-1k; decoder phân đoạn WT khởi tạo mới.
+- Chuyển convolution đầu vào RGB sang bốn kênh MRI bằng trung bình trọng số RGB,
+  lặp bốn lần rồi nhân 3/4. Đây là lựa chọn khởi tạo của thí nghiệm.
+- Logits được nội suy bilinear về H x W, trả tensor `[B, 1, H, W]`, không sigmoid trong model.
+- Dùng trực tiếp dữ liệu z-score của nhóm; không thêm ImageProcessor chuẩn hóa RGB.
+- Khi predict, dựng model không pretrained rồi nạp toàn bộ checkpoint, không tải encoder.
+- Batch size khởi đầu 8, num_workers 2; cấu hình QA là 32 và 4. Ghi rõ khi so sánh.
+- Mask dự đoán từ metadata BraTS 2020 được ghi đơn vị mm, phù hợp affine mm của nguồn này.
+
+Nguồn: https://huggingface.co/nvidia/mit-b0
+và https://huggingface.co/docs/transformers/model_doc/segformer
+
+## Chạy trên Colab
+
+Mở notebook B_train_segformer_b0, chọn GPU và chạy từ trên xuống.
+Notebook có hai cách lấy code: upload ZIP bản bổ sung (mặc định) hoặc clone
+nhánh GitHub sau khi đã push các file mới. Notebook chỉ gọi code lõi trong src/.
+
+Dataset QA: `anhvunguyenquynh/brats2020-preprocessed-224-v11`.
+Dùng nguyên `configs/splits.json` với 259/55/55 ca, không chia lại.
+Nếu Kaggle riêng tư cần tài khoản được QA cấp quyền.
+
+Sau khi cài `requirements-segformer.txt`, các lệnh CLI tương tự QA:
+
+```bash
+python -m src.train.train_segformer --data-dir /content/data/brats2020 --output-dir /content/drive/MyDrive/BrainTumorProject/segformer_b0/run01/train
+python -m src.train.predict_segformer --checkpoint /content/drive/MyDrive/BrainTumorProject/segformer_b0/run01/train/best_model.pth --data-dir /content/data/brats2020 --split-name test --out-dir /content/drive/MyDrive/BrainTumorProject/segformer_b0/run01/pred_test
+python -m src.eval.evaluate --raw-dir /path/to/raw_cases --pred-dir /content/drive/MyDrive/BrainTumorProject/segformer_b0/run01/pred_test --out-dir /content/drive/MyDrive/BrainTumorProject/segformer_b0/run01/eval_test
+```
+
+RAW phải trực tiếp chứa các thư mục ca `BraTS20_Training_*`.
+Nếu RAW còn lồng thư mục HGG/LGG, phải chuẩn bị cấu trúc như module eval của nhóm yêu cầu.
+Không bật `--assume-unknown-mm` nếu chưa xác nhận đơn vị nguồn NIfTI.
+
+Val Dice trong trainer giữ cách QA cộng voxel từng ca trên lưới 224, khác với
+Dice chính thức trên lưới 3D gốc từ src/eval. Không dùng test/Africa để chọn cấu hình.
+Trainer giữ checkpoint kiểu QA và chưa hỗ trợ resume trạng thái optimizer/scheduler.
+Nếu Colab ngắt, best_model.pth vẫn dùng predict được; một lần train lại dùng thư mục run mới.
+
+## Kiểm thử
+
+```bash
+python -m unittest discover -s tests -p "test_segformer.py" -v
+```
+
+Các kiểm thử không tải mạng: forward/backward ở 224, hình chữ nhật,
+checkpoint round-trip, chuyển trọng số 3 -> 4 kênh và từ chối cấu hình không phù hợp.
+Notebook còn có smoke test một batch dữ liệu thật và chạy thử 2 epoch.
