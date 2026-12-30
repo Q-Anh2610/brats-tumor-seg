@@ -1,4 +1,4 @@
-"""Huấn luyện U-Net++ 2D trên BraTS 2020 với Mixed Precision và chọn checkpoint theo Val Dice 3D."""
+"""Huấn luyện U-Net++ 2D và 2.5D (S=1, 3, 5 lát) trên BraTS 2020 với AMP và chọn checkpoint theo Val Dice 3D."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import yaml
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
-from src.datasets.brats2d_dataset import BraTS2DDataset, prepare_mmap_cache
+from src.datasets.brats25d_dataset import BraTS25DDataset, prepare_mmap_cache
 from src.models.unetpp import SoftDiceBCELoss, build_unetpp_2d
 
 
@@ -132,7 +132,7 @@ def validate_epoch(
     return total_loss / max(n_samples, 1), mean_dice, std_dice
 
 
-def save_training_curves(history: list[dict], out_path: Path) -> None:
+def save_training_curves(history: list[dict], out_path: Path, title_suffix: str = "") -> None:
     epochs = [h["epoch"] for h in history]
     train_loss = [h["train_loss"] for h in history]
     val_loss = [h["val_loss"] for h in history]
@@ -141,14 +141,14 @@ def save_training_curves(history: list[dict], out_path: Path) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
     axes[0].plot(epochs, train_loss, label="Train Loss", marker="o", markersize=3)
     axes[0].plot(epochs, val_loss, label="Val Loss", marker="s", markersize=3)
-    axes[0].set_title("Dice + BCE Loss theo Epoch")
+    axes[0].set_title(f"Dice + BCE Loss theo Epoch{title_suffix}")
     axes[0].set_xlabel("Epoch")
     axes[0].set_ylabel("Loss")
     axes[0].legend()
     axes[0].grid(alpha=0.3)
 
     axes[1].plot(epochs, val_dice, color="#059669", label="Val 3D Dice (mean)", marker="o", markersize=3)
-    axes[1].set_title("Validation 3D Dice theo Epoch")
+    axes[1].set_title(f"Validation 3D Dice theo Epoch{title_suffix}")
     axes[1].set_xlabel("Epoch")
     axes[1].set_ylabel("Dice")
     axes[1].set_ylim(0, 1.0)
@@ -161,22 +161,38 @@ def save_training_curves(history: list[dict], out_path: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Huấn luyện U-Net++ 2D trên BraTS 2020")
+    parser = argparse.ArgumentParser(description="Huấn luyện U-Net++ 2D/2.5D trên BraTS 2020")
     parser.add_argument("--config", type=Path, default=Path("configs/train_config.yaml"))
     parser.add_argument("--data-dir", type=Path, required=True, help="Thư mục chứa cases/ và metadata/")
     parser.add_argument("--cache-dir", type=Path, default=Path("/content/brats_npy_cache"))
     parser.add_argument("--output-dir", type=Path, default=Path("checkpoints/unetpp_2d"))
     parser.add_argument("--epochs", type=int, default=None, help="Ghi đè số epoch trong config nếu cần")
     parser.add_argument("--batch-size", type=int, default=None, help="Ghi đè batch_size trong config nếu cần")
+    parser.add_argument("--seed", type=int, default=None, help="Ghi đè seed trong config nếu cần")
+    parser.add_argument("--overwrite", action="store_true", help="Cho phép ghi đè thư mục output đang có file")
     args = parser.parse_args()
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
-    seed = int(cfg["project"]["seed"])
+    seed = int(args.seed) if args.seed is not None else int(cfg["project"]["seed"])
+    cfg["project"]["seed"] = seed
     set_seed(seed)
+
+    if args.output_dir.exists() and any(args.output_dir.iterdir()) and not args.overwrite:
+        raise RuntimeError(
+            f"Thư mục output {args.output_dir} không rỗng; hãy chọn thư mục run mới hoặc truyền --overwrite."
+        )
 
     splits_data = json.loads(Path(cfg["splits"]["splits_file"]).read_text(encoding="utf-8"))
     train_ids: list[str] = splits_data["splits"]["train"]
     val_ids: list[str] = splits_data["splits"]["val"]
+
+    m_cfg = cfg["model"]
+    num_slices = int(m_cfg.get("num_slices", 1))
+    in_channels = int(m_cfg["in_channels"])
+    if in_channels != 4 * num_slices:
+        raise ValueError(
+            f"in_channels={in_channels} không khớp với 4 * num_slices ({4 * num_slices})"
+        )
 
     train_cfg = cfg["training"]
     epochs = args.epochs if args.epochs is not None else int(train_cfg["epochs"])
@@ -188,26 +204,33 @@ def main() -> None:
     num_workers = int(train_cfg["num_workers"])
     neg_ratio = float(train_cfg.get("train_neg_slice_ratio", 0.5))
     threshold = float(cfg["evaluation"]["threshold"])
+    aug_cfg = cfg.get("augmentation")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Thiết bị: {device} | Epochs: {epochs} | Batch size: {batch_size} | AMP: {use_amp}")
+    gpu_name = torch.cuda.get_device_name(device) if device.type == "cuda" else "CPU"
+    print(
+        f"Model: {m_cfg.get('name', 'unetpp')} | S={num_slices} ({in_channels} ch) | "
+        f"Aug: {bool(aug_cfg)} | Thiết bị: {gpu_name} | Epochs: {epochs} | BS: {batch_size} | AMP: {use_amp}"
+    )
 
     manifest = prepare_mmap_cache(args.data_dir, args.cache_dir, train_ids + val_ids)
 
-    train_ds = BraTS2DDataset(
+    train_ds = BraTS25DDataset(
         cache_dir=args.cache_dir,
         manifest=manifest,
         case_ids=train_ids,
+        num_slices=num_slices,
         is_train=True,
-        aug_cfg=cfg["augmentation"],
+        aug_cfg=aug_cfg,
         neg_slice_ratio=neg_ratio,
         brain_only=True,
         seed=seed,
     )
-    val_ds = BraTS2DDataset(
+    val_ds = BraTS25DDataset(
         cache_dir=args.cache_dir,
         manifest=manifest,
         case_ids=val_ids,
+        num_slices=num_slices,
         is_train=False,
         aug_cfg=None,
         neg_slice_ratio=1.0,
@@ -224,13 +247,16 @@ def main() -> None:
         pin_memory=(device.type == "cuda"),
     )
 
-    m_cfg = cfg["model"]
     model = build_unetpp_2d(
         encoder_name=m_cfg["encoder_name"],
         encoder_weights=m_cfg["encoder_weights"],
-        in_channels=int(m_cfg["in_channels"]),
+        in_channels=in_channels,
         classes=int(m_cfg["classes"]),
     ).to(device)
+
+    total_params = sum(p.numel() for p in model.parameters())
+    trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    print(f"Tổng tham số: {total_params:,} (trainable: {trainable_params:,})")
 
     l_cfg = cfg["loss"]
     criterion = SoftDiceBCELoss(
@@ -243,9 +269,15 @@ def main() -> None:
     scaler = make_grad_scaler(enabled=use_amp and device.type == "cuda")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
+
     best_dice = -1.0
+    best_epoch = 0
     no_improve = 0
     history: list[dict] = []
+    title_suffix = f" ({m_cfg.get('name', 'unetpp')})"
+    t_train_start = time.time()
 
     for epoch in range(1, epochs + 1):
         t0 = time.time()
@@ -293,22 +325,57 @@ def main() -> None:
 
         if val_dice > best_dice:
             best_dice = val_dice
+            best_epoch = epoch
             no_improve = 0
             torch.save(ckpt, args.output_dir / "best_model.pth")
             print(f"  --> Lưu best_model.pth mới (val_dice_3d = {best_dice:.4f})")
         else:
             no_improve += 1
-            if no_improve >= patience:
-                print(f"Early stopping tại epoch {epoch} (không cải thiện sau {patience} epoch).")
-                break
 
+        # Ghi lịch sử, đường cong và compute_cost trước khi kiểm tra early stopping
         with (args.output_dir / "training_history.csv").open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=list(history[0].keys()))
             writer.writeheader()
             writer.writerows(history)
-        save_training_curves(history, args.output_dir / "training_curves.png")
+        save_training_curves(history, args.output_dir / "training_curves.png", title_suffix=title_suffix)
 
-    print(f"Hoàn tất huấn luyện! Best Val 3D Dice = {best_dice:.4f}. Checkpoint lưu tại {args.output_dir}")
+        total_train_sec = time.time() - t_train_start
+        peak_vram_mb = (
+            round(torch.cuda.max_memory_allocated(device) / (1024 ** 2), 2)
+            if device.type == "cuda"
+            else 0.0
+        )
+        compute_cost = {
+            "model_name": m_cfg.get("name", "unetpp"),
+            "encoder_name": m_cfg["encoder_name"],
+            "num_slices": num_slices,
+            "in_channels": in_channels,
+            "augmentation_enabled": bool(aug_cfg),
+            "total_params": int(total_params),
+            "trainable_params": int(trainable_params),
+            "seed": seed,
+            "gpu_name": gpu_name,
+            "batch_size": batch_size,
+            "amp": use_amp,
+            "epochs_completed": epoch,
+            "best_epoch": best_epoch,
+            "best_val_dice_3d": round(best_dice, 5),
+            "total_train_sec": round(total_train_sec, 1),
+            "avg_sec_per_epoch": round(float(np.mean([h["sec"] for h in history])), 1),
+            "peak_vram_mb": peak_vram_mb,
+        }
+        (args.output_dir / "compute_cost.json").write_text(
+            json.dumps(compute_cost, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+
+        if no_improve >= patience:
+            print(f"Early stopping tại epoch {epoch} (không cải thiện sau {patience} epoch).")
+            break
+
+    print(
+        f"Hoàn tất huấn luyện! Best Val 3D Dice = {best_dice:.4f} (epoch {best_epoch}). "
+        f"Checkpoint & compute_cost.json lưu tại {args.output_dir}"
+    )
 
 
 if __name__ == "__main__":
