@@ -1,0 +1,58 @@
+# Cấu hình Ablation 2 (Bước A4): U-Net++ 2.5D (3 lát = 12 kênh) KHÔNG Augmentation
+# Giữ nguyên mọi siêu tham số khác (splits, seed=42, loss, optimizer, scheduler, batch_size) để đối chứng với bản 2.5D-3 có Augmentation
+project:
+  name: "brats-tumor-seg"
+  seed: 42
+
+data:
+  dataset_name: "BraTS2020"
+  channel_order: ["t1", "t1ce", "t2", "flair"]
+  africa_channel_order: ["t1n", "t1c", "t2w", "t2f"]
+  wt_labels_brats2020: [1, 2, 4]
+  image_size: 224
+  crop_margin_xy: 5
+  zscore_eps: 1.0e-8
+  interpolation:
+    image: "bilinear"
+    mask: "nearest"
+    align_corners: false
+
+splits:
+  seed: 42
+  ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  splits_file: "configs/splits.json"
+
+augmentation: null
+
+model:
+  name: "unetplusplus_25d_s3_no_aug"
+  encoder_name: "resnet34"
+  encoder_weights: "imagenet"
+  num_slices: 3
+  in_channels: 12
+  classes: 1
+
+loss:
+  name: "bce_plus_soft_dice"
+  bce_weight: 0.5
+  dice_weight: 0.5
+  dice_smooth: 1.0e-5
+
+training:
+  epochs: 50
+  batch_size: 32
+  optimizer: "AdamW"
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  scheduler: "CosineAnnealingLR"
+  early_stopping_patience: 10
+  amp: true
+  num_workers: 4
+  train_neg_slice_ratio: 0.5
+
+evaluation:
+  threshold: 0.5
+  hd95_connectivity: 6
