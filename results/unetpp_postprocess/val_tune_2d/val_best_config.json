@@ -1,0 +1,37 @@
+{
+  "selection_rule": "Among non-raw strategies with val dice_mean >= max_dice - 0.0005, pick lowest val hd95_mean.",
+  "selected": {
+    "strategy": "lcc",
+    "mode": "lcc",
+    "min_voxels": 0,
+    "rel_ratio": 0.0,
+    "connectivity": 26,
+    "dice_mean": 0.9191,
+    "dice_sd": 0.0399,
+    "dice_median": 0.93283,
+    "iou_mean": 0.8527,
+    "iou_sd": 0.06614,
+    "hd95_mean": 4.939,
+    "hd95_sd": 5.743,
+    "hd95_median": 3.162,
+    "cases_modified": 48,
+    "pred_empty": 0
+  },
+  "raw_baseline": {
+    "strategy": "raw",
+    "mode": "raw",
+    "min_voxels": 0,
+    "rel_ratio": 0.0,
+    "connectivity": 26,
+    "dice_mean": 0.91758,
+    "dice_sd": 0.04111,
+    "dice_median": 0.92957,
+    "iou_mean": 0.85023,
+    "iou_sd": 0.06768,
+    "hd95_mean": 8.351,
+    "hd95_sd": 12.841,
+    "hd95_median": 3.606,
+    "cases_modified": 0,
+    "pred_empty": 0
+  }
+}
