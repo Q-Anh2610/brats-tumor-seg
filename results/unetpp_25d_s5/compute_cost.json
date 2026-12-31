@@ -1,0 +1,19 @@
+{
+  "model_name": "unetplusplus_25d_s5",
+  "encoder_name": "resnet34",
+  "num_slices": 5,
+  "in_channels": 20,
+  "augmentation_enabled": true,
+  "total_params": 26131921,
+  "trainable_params": 26131921,
+  "seed": 42,
+  "gpu_name": "NVIDIA L4",
+  "batch_size": 32,
+  "amp": true,
+  "epochs_completed": 30,
+  "best_epoch": 20,
+  "best_val_dice_3d": 0.91482,
+  "total_train_sec": 7476.5,
+  "avg_sec_per_epoch": 248.3,
+  "peak_vram_mb": 3733.13
+}

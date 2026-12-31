@@ -1,0 +1,18 @@
+{
+  "model_name": "unetplusplus_2d",
+  "encoder_name": "resnet34",
+  "num_slices": 1,
+  "in_channels": 4,
+  "augmentation_enabled": true,
+  "total_params": 26081745,
+  "trainable_params": 26081745,
+  "seed": 42,
+  "gpu_name": "NVIDIA L4",
+  "batch_size": 32,
+  "amp": true,
+  "epochs_completed": 31,
+  "best_epoch": 22,
+  "best_val_dice_3d": 0.91244,
+  "total_train_sec": 7163.7,
+  "avg_sec_per_epoch": 231.1
+}
