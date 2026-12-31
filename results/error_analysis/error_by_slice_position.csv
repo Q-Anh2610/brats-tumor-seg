@@ -1,0 +1,6 @@
+model,dice_start_mean,dice_start_sd,dice_middle_mean,dice_middle_sd,dice_end_mean,dice_end_sd,dice_edges_mean,dice_edges_sd,fp_outside_mean_voxels,fp_outside_cases
+unetpp_2d_raw,0.7028,0.3002,0.916,0.0619,0.7976,0.2371,0.7835,0.2178,172.5,18
+unetpp_2d_lcc,0.705,0.3026,0.9175,0.0609,0.7912,0.2526,0.785,0.2203,8.7,7
+unetpp_25d_s3_raw,0.717,0.2952,0.9189,0.0623,0.8112,0.2116,0.7953,0.2078,169.4,22
+unetpp_25d_s3_lcc,0.7148,0.3062,0.9194,0.0619,0.8172,0.201,0.7979,0.206,16.1,11
+unetpp_25d_s5_lcc,0.7084,0.3139,0.9108,0.0885,0.8157,0.2104,0.7999,0.1974,14.1,11

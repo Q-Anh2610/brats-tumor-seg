@@ -1,0 +1,9 @@
+model,spearman_vol_vs_dice,p_vol_vs_dice,spearman_vol_vs_hd95,p_vol_vs_hd95
+unetpp_2d_raw,0.5506,1e-05,-0.1666,0.22418
+unetpp_2d_lcc,0.5115,7e-05,-0.1322,0.33596
+unetpp_25d_s3_raw,0.4783,0.00022,-0.2035,0.13624
+unetpp_25d_s3_lcc,0.4567,0.00046,-0.0889,0.51876
+unetpp_25d_s5_raw,0.4854,0.00017,-0.238,0.08014
+unetpp_25d_s5_lcc,0.4255,0.0012,-0.1598,0.24385
+unetpp_25d_s3_no_aug_raw,0.5221,4e-05,-0.1165,0.39687
+unetpp_25d_s3_no_aug_lcc,0.459,0.00042,-0.0544,0.69308

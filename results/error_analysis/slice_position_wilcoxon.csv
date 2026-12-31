@@ -1,0 +1,9 @@
+comparison,region,delta_mean,improved_cases,wilcoxon_p
+unetpp_25d_s3_lcc vs unetpp_2d_lcc,dice_start,0.00982,33,0.02388
+unetpp_25d_s3_lcc vs unetpp_2d_lcc,dice_middle,0.00196,34,0.05397
+unetpp_25d_s3_lcc vs unetpp_2d_lcc,dice_end,0.02597,26,0.53838
+unetpp_25d_s3_lcc vs unetpp_2d_lcc,dice_edges_combined,0.01286,34,0.0254
+unetpp_25d_s3_raw vs unetpp_2d_raw,dice_start,0.01424,36,0.01772
+unetpp_25d_s3_raw vs unetpp_2d_raw,dice_middle,0.0029,35,0.01314
+unetpp_25d_s3_raw vs unetpp_2d_raw,dice_end,0.0136,26,0.60454
+unetpp_25d_s3_raw vs unetpp_2d_raw,dice_edges_combined,0.01188,36,0.00567

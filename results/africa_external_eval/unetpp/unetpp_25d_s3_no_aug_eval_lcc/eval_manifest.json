@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-12-31T05:00:36.083761+00:00",
+  "model_label": "U-Net++ 2.5D-3 No-Aug + LCC",
+  "africa_dir": "/content/africa_data",
+  "pred_dir": "/content/drive/MyDrive/brats_final_africa/unetpp_25d_s3_no_aug_preds_lcc",
+  "n_cases": 146,
+  "gt_source": "restored_nearest_from_brats_africa_preprocessed_224_v11_npz",
+  "metrics_engine": "src.eval.metrics_3d.metrics_3d (exact 6-connectivity HD95 in mm)",
+  "note": "Pred NIfTI files (*_pred_wt.nii.gz, mm unit) are also saved on native 240x240x155 grid for optional raw TCIA NIfTI cross-check by Member B."
+}
