@@ -20,6 +20,7 @@ from tqdm import tqdm
 from src.datasets.brats2d_dataset import BraTS2DDataset, prepare_mmap_cache
 from src.models.unetpp import SoftDiceBCELoss
 from src.models.segformer import build_segformer_b0
+from src.train.early_stopping import EarlyStopping
 
 
 def set_seed(seed: int) -> None:
@@ -185,6 +186,8 @@ def main() -> None:
     lr = float(train_cfg["lr"])
     weight_decay = float(train_cfg["weight_decay"])
     patience = int(train_cfg["early_stopping_patience"])
+    min_delta = float(train_cfg.get("early_stopping_min_delta", 0.0))
+    early_stopping = EarlyStopping(patience=patience, min_delta=min_delta)
     use_amp = bool(train_cfg["amp"])
     num_workers = int(train_cfg["num_workers"])
     neg_ratio = float(train_cfg.get("train_neg_slice_ratio", 0.5))
@@ -249,7 +252,6 @@ def main() -> None:
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     best_dice = -1.0
-    no_improve = 0
     history: list[dict] = []
 
     for epoch in range(1, epochs + 1):
@@ -268,6 +270,7 @@ def main() -> None:
         val_loss, val_dice, val_std = validate_epoch(
             model, val_loader, criterion, device, use_amp, threshold=threshold
         )
+        should_stop = early_stopping.update(val_dice)
         scheduler.step()
         elapsed = time.time() - t0
         cur_lr = float(optimizer.param_groups[0]["lr"])
@@ -280,6 +283,8 @@ def main() -> None:
             "val_dice_3d": round(val_dice, 5),
             "val_dice_std": round(val_std, 5),
             "sec": round(elapsed, 1),
+            "early_stop_reference": round(early_stopping.reference_score, 5),
+            "early_stop_wait": early_stopping.bad_epochs,
         }
         history.append(rec)
         print(
@@ -296,21 +301,27 @@ def main() -> None:
         }
         torch.save(ckpt, args.output_dir / "last_model.pth")
 
-        if val_dice > best_dice:
+        # Lưu mọi checkpoint có Dice cao hơn, kể cả mức tăng dưới min_delta.
+        if early_stopping.is_best:
             best_dice = val_dice
-            no_improve = 0
             torch.save(ckpt, args.output_dir / "best_model.pth")
             print(f"  --> Lưu best_model.pth mới (val_dice_3d = {best_dice:.4f})")
-        else:
-            no_improve += 1
+        print(
+            f"  Early stopping: {early_stopping.bad_epochs}/{patience} | "
+            f"min_delta={min_delta:g} | mốc Dice={early_stopping.reference_score:.5f}"
+        )
 
         with (args.output_dir / "training_history.csv").open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=list(history[0].keys()))
             writer.writeheader()
             writer.writerows(history)
         save_training_curves(history, args.output_dir / "training_curves.png")
-        if no_improve >= patience:
-            print(f"Early stopping tại epoch {epoch}.")
+        if should_stop:
+            print(
+                f"Early stopping tại epoch {epoch}: {patience} epoch không tăng "
+                f"quá {min_delta:g} so với mốc Dice {early_stopping.reference_score:.5f}. "
+                f"Best Dice = {best_dice:.5f}."
+            )
             break
 
     print(f"Hoàn tất huấn luyện! Best Val 3D Dice = {best_dice:.4f}. Checkpoint lưu tại {args.output_dir}")

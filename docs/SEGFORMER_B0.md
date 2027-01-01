@@ -36,8 +36,8 @@ và https://huggingface.co/docs/transformers/model_doc/segformer
 ## Chạy trên Colab
 
 Mở notebook B_train_segformer_b0, chọn GPU và chạy từ trên xuống.
-Notebook có hai cách lấy code: upload ZIP bản bổ sung (mặc định) hoặc clone
-nhánh GitHub sau khi đã push các file mới. Notebook chỉ gọi code lõi trong src/.
+Notebook clone code trực tiếp từ nhánh `main` của GitHub, cài thư viện và chỉ gọi
+code lõi trong `src/`. Không cần upload ZIP code; chọn `kaggle.json` khi xác thực dữ liệu.
 
 Dataset QA: `anhvunguyenquynh/brats2020-preprocessed-224-v11`.
 Dùng nguyên `configs/splits.json` với 259/55/55 ca, không chia lại.
@@ -68,4 +68,25 @@ python -m unittest discover -s tests -p "test_segformer.py" -v
 
 Các kiểm thử không tải mạng: forward/backward ở 224, hình chữ nhật,
 checkpoint round-trip, chuyển trọng số 3 -> 4 kênh và từ chối cấu hình không phù hợp.
-Notebook còn có smoke test một batch dữ liệu thật và chạy thử 2 epoch.
+Có thể chạy thử 2 epoch bằng `--epochs 2`, lưu vào thư mục riêng để kiểm tra pipeline
+trước lần chạy chính thức.
+
+
+## Dừng sớm khi cải thiện không đáng kể
+
+- `early_stopping_patience: 10`, `early_stopping_min_delta: 0.001`.
+- Sau mỗi epoch, xét Val Dice theo ca trên lưới 224; dừng sau 10 epoch không tăng
+  **hơn** 0.001 so với mốc cải thiện đáng kể gần nhất, hoặc khi đạt 50 epoch.
+- Ví dụ 0.9000 → 0.9004 → 0.9008 chưa đặt lại bộ đếm; 0.9012 đặt lại và trở thành mốc mới.
+- `best_model.pth` vẫn lưu mọi mức tăng Dice, độc lập với min_delta; không bỏ mất
+  checkpoint tốt nhất chỉ vì mức tăng nhỏ. Khi không cấu hình min_delta, mặc định 0
+  giữ cách dừng cũ.
+- CSV thêm `early_stop_reference` và `early_stop_wait`. Log in bộ đếm mỗi epoch.
+- Notebook dùng thư mục Drive `run02_min_delta_001` cho lần train mới, không ghi đè
+  lần trước. Thay đổi này không tự tiếp tục từ checkpoint cũ; trainer chưa hỗ trợ resume.
+
+Kiểm thử điều kiện dừng không cần GPU hay dữ liệu:
+
+```bash
+python -m unittest discover -s tests -p "test_segformer_early_stopping.py" -v
+```
