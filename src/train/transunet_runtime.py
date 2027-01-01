@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.metadata
 import json
+import math
 import platform
 import subprocess
 from datetime import datetime, timezone
@@ -57,6 +58,7 @@ def training_cost(model: torch.nn.Module, device: torch.device, cfg: dict,
         "total_params": sum(p.numel() for p in model.parameters()),
         "trainable_params": sum(p.numel() for p in model.parameters() if p.requires_grad),
         "peak_vram_mb": round(torch.cuda.max_memory_allocated(device) / 2**20, 2) if device.type == "cuda" else None,
+        "training_peak_vram_scope": "peak PyTorch allocated memory during train + validation, not reserved/device-total memory",
         "gpu_name": device_name(device), "batch_size": cfg["training"]["batch_size"],
         "seed": cfg["project"]["seed"], "amp": cfg["training"]["amp"] and device.type == "cuda",
         "epochs_completed": len(history), "best_epoch": best_epoch,
@@ -68,3 +70,23 @@ def training_cost(model: torch.nn.Module, device: torch.device, cfg: dict,
         "total_time_scope": "epoch loop including checkpoint/CSV/plot writes; excludes model load/cache creation",
         "loss": cfg["loss"], "early_stopping_min_delta": cfg["training"].get("early_stopping_min_delta", 0),
     }
+
+
+def merge_inference_cost(training: dict, inference: dict) -> dict:
+    """Bổ sung số đo inference, giữ nguyên GPU/batch/VRAM của lần train."""
+    if training.get("model_name") != "transunet_r50_vit_b16":
+        raise ValueError("compute_cost.json không thuộc TransUNet")
+    seconds = float(inference["infer_sec_per_case"])
+    if not math.isfinite(seconds) or seconds < 0 or inference["n_cases"] < 1:
+        raise ValueError("Số đo inference không hợp lệ")
+    result = dict(training)
+    result.update(
+        infer_sec_per_case=seconds,
+        inference_gpu_name=inference["gpu_name"],
+        inference_batch_size=inference["batch_size"],
+        inference_n_cases=inference["n_cases"],
+        inference_peak_vram_mb=inference["infer_peak_vram_mb"],
+        inference_time_scope=inference["inference_time_scope"],
+        inference_save_features=inference["save_features"],
+    )
+    return result

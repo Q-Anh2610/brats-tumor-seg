@@ -152,3 +152,27 @@ Các kiểm thử có thể dùng hơn 1 GiB RAM và tệp checkpoint tạm vài
   trên GPU và chưa kiểm tra tải đầy đủ checkpoint pretrained trong môi trường này.
 - Môi trường kiểm thử: Python 3.13, PyTorch 2.16.0+cpu, torchvision 0.29.2+cpu,
   timm 1.0.32. Phiên bản thực tế của mỗi lần train được ghi vào environment.json.
+
+
+## Hoàn thiện và xuất bộ kết quả giống cấu trúc SegFormer
+
+- Thứ tự đầu notebook: GPU/Drive → clone/cài thư viện → kiểm tra import → dữ liệu.
+- Chưa train: giữ RUN_TRAINING=True, thư mục run mới. Train xong: đặt False để dùng
+  checkpoint cũ, không chạy lại huấn luyện. Nếu dùng lại dự đoán đầy đủ, đặt RUN_PREDICTION=False.
+- Predict/eval dùng splits_used.json đã lưu khi train. Eval và ảnh chỉ dùng tập test,
+  không dùng quick Dice 224 làm kết quả chính thức.
+- compute_cost.json giữ peak_vram_mb/gpu_name/batch_size của lần train; bổ sung riêng
+  inference_peak_vram_mb/inference_gpu_name/inference_batch_size khi predict đầy đủ test.
+  Không điền VRAM suy luận vào trường VRAM train.
+- Sau eval, notebook hiển thị sáu overlay và kiểm tra chi phí trước khi xuất ZIP.
+- ZIP có prefix results/transunet/<run>/, chứa CSV, JSON, cấu hình/split, môi trường,
+  ảnh và đặc trưng encoder nếu có. Không chứa .pth, .nii.gz, NPZ hoặc kaggle.json.
+- Module export đối chiếu ID test, full-split manifest, lưới gốc, hash mask và
+  log inference; từ chối gói kết quả thiếu file, lẫn model hoặc mask đã đổi sau eval.
+- Chạy lại ô ZIP sau khi cập nhật JSON/hình. Các phép đo chỉ có ý nghĩa theo phạm vi
+  ghi trong JSON; VRAM là PyTorch allocated memory, không phải tổng VRAM nvidia-smi.
+
+```bash
+python -m src.eval.export_transunet_results --run-dir /content/drive/MyDrive/brats_final_transunet/run01_seed42
+python -m unittest discover -s tests -p "test_transunet_results.py" -v
+```

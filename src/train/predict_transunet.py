@@ -17,7 +17,7 @@ from src.datasets.brats2d_dataset import prepare_mmap_cache
 from src.eval.nifti_io import read_split
 from src.models.transunet import build_transunet
 from src.train.predict_3d import restore_case_probabilities_to_orig_grid
-from src.train.transunet_runtime import device_name, environment_manifest, sync, write_json
+from src.train.transunet_runtime import device_name, environment_manifest, merge_inference_cost, sync, write_json
 
 
 def collect_cases(data_dir: Path, dataset: str, splits: Path, split_name: str,
@@ -145,17 +145,14 @@ def main() -> None:
         infer_peak_vram_mb=torch.cuda.max_memory_allocated(device)/2**20 if device.type == "cuda" else None,
         inference_time_scope="all slices incl CPU/GPU transfer and optional features; excludes warmup, restore, NIfTI writes",
         feature_scope="mean of brain-slice encoder vectors; ground truth not used for slice selection")
+    # Tách VRAM suy luận khỏi VRAM của lần train trong compute_cost.json.
+    info["inference_peak_vram_mb"] = info["infer_peak_vram_mb"]
     write_json(a.out_dir / "inference_cost.json", info)
     cost_path = a.compute_cost or a.checkpoint.parent / "compute_cost.json"
     # Chỉ cập nhật chi phí chính thức khi chạy đủ split test, không dùng lần thử một ca/Africa.
     if cost_path.exists() and not a.case_id and a.dataset == "brats2020" and a.split_name == "test":
         cost = json.loads(cost_path.read_text(encoding="utf-8"))
-        if cost.get("model_name") != "transunet_r50_vit_b16":
-            raise ValueError("compute_cost.json không thuộc TransUNet")
-        cost.update(infer_sec_per_case=info["infer_sec_per_case"], inference_gpu_name=info["gpu_name"],
-                    inference_batch_size=a.batch_size, inference_n_cases=len(ids),
-                    inference_time_scope=info["inference_time_scope"])
-        write_json(cost_path, cost)
+        write_json(cost_path, merge_inference_cost(cost, info))
     print(f"Đã xuất {len(ids)} mask 3D, đơn vị mm. Dice 224 chỉ dùng kiểm tra nhanh.")
     print("Chạy src.eval.evaluate với NIfTI gốc để có Dice/IoU/HD95 chính thức trên BraTS 2020.")
 
