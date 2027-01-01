@@ -74,8 +74,10 @@ không yêu cầu upload ZIP. Upload `kaggle.json` của tài khoản có quyề
    nếu chưa có, notebook có bước tải dữ liệu gốc, cần đủ dung lượng ổ tạm.
 
 Nếu hết VRAM, giảm batch trong YAML hoặc truyền `--batch-size 2`, ghi lại khi báo cáo.
-Trainer từ chối ghi đè thư mục output đang có file. Chọn run mới khi chạy lại.
-Code chưa hỗ trợ resume optimizer/scheduler; best checkpoint cũ vẫn dùng predict được.
+Trainer từ chối ghi đè run đã có file khi không dùng `--resume`. Với resume,
+được tiếp tục đúng run chứa checkpoint; muốn train từ đầu thì chọn run mới.
+Code mới hỗ trợ resume đầy đủ từ `last_model.pth` định dạng 2. Checkpoint chỉ có
+trọng số của phiên bản cũ không thể phục hồi optimizer đã mất; vẫn dùng predict được.
 
 ```bash
 pip install -r requirements-transunet.txt
@@ -175,4 +177,43 @@ Các kiểm thử có thể dùng hơn 1 GiB RAM và tệp checkpoint tạm vài
 ```bash
 python -m src.eval.export_transunet_results --run-dir /content/drive/MyDrive/brats_final_transunet/run01_seed42
 python -m unittest discover -s tests -p "test_transunet_results.py" -v
+```
+
+
+## Log trực tiếp và tiếp tục sau khi bị ngắt
+
+- Notebook gọi Python `-u` qua `run_live`, truyền stdout/stderr trực tiếp vào Colab;
+  in tiến độ theo từng 10% batch và kết quả ngay sau mỗi epoch, trước khi lưu checkpoint.
+- Run mới mặc định là `brats_final_transunet/run02_seed42`, không thay đổi run01.
+- `last_model.pth` định dạng 2 có model, AdamW, scheduler, AMP scaler, Early Stopping,
+  lịch sử, bản split, RNG Python/NumPy/PyTorch/CUDA và bản best weights độc lập.
+- Có checkpoint epoch 0 sau khi khởi tạo; cuối mỗi epoch ghi checkpoint đầy đủ.
+  Ghi vào `.tmp` rồi thay thế file đích khi hoàn tất để giảm nguy cơ mất checkpoint trước.
+- `best_model.pth` giữ định dạng nhẹ để predict. Full checkpoint lớn hơn đáng kể
+  (có hai bản trọng số và các moment của AdamW); log báo rõ lúc đang lưu.
+- Khi ngắt giữa epoch, tiếp tục từ epoch hoàn thành/ghi thành công gần nhất;
+  phần epoch dang dở phải chạy lại, không tự quay về epoch 1.
+- Notebook AUTO_RESUME=True tự thêm --resume nếu thấy last_model.pth của run hiện tại.
+  Không đổi thư mục run khi muốn tiếp tục. Nếu runtime mất cache/dữ liệu, tải lại
+  dữ liệu và mount Drive, rồi chạy ô train; không cần tải pretrained lại khi resume.
+- Checkpoint cũ của run01 chỉ có trọng số sẽ bị từ chối resume, không giả lập optimizer.
+  Lần này bắt đầu run02 từ đầu theo quyết định của người chạy.
+- Không thay max epochs, batch size, seed, loss trong cùng một lần resume. Max epochs
+  có nghĩa là mốc epoch cuối cùng, không phải số epoch cộng thêm.
+- Khôi phục RNG đã ghi không bảo đảm bitwise giống nhau giữa phần cứng/phiên bản và
+  RNG nội bộ worker/augmentation. Kiểm thử CPU với dữ liệu giả không augmentation
+  đã xác nhận model, optimizer và scheduler của chạy liên tục và pause/resume trùng nhau.
+- CSV và checkpoint lưu epoch toàn cục, không nhân đôi lịch sử. Total time loại
+  downtime/setup và phần epoch bị mất khi ngắt; báo rõ số phiên resume trong JSON.
+- Chỉ tải checkpoint của mình hoặc nguồn tin cậy vì `torch.load(weights_only=False)`
+  cần đọc trạng thái Python/optimizer. Hướng dẫn nền: https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html
+
+```bash
+# Chạy mới
+python -u -m src.train.train_transunet --data-dir /content/data --output-dir /content/drive/MyDrive/brats_final_transunet/run02_seed42
+# Tiếp tục chính run đó
+python -u -m src.train.train_transunet --data-dir /content/data --output-dir /content/drive/MyDrive/brats_final_transunet/run02_seed42 --resume /content/drive/MyDrive/brats_final_transunet/run02_seed42/last_model.pth
+# Tạm dừng có kế hoạch sau epoch 5, giữ lịch tối đa 50 epoch
+python -u -m src.train.train_transunet --data-dir /content/data --output-dir /path/to/new_run --stop-after-epoch 5
+python -m unittest discover -s tests -p "test_transunet_resume.py" -v
 ```
