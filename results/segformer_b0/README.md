@@ -32,6 +32,8 @@ RESULTS_AUDIT.json ghi hash ZIP nguồn, hash 15 file gốc và phạm vi kiểm
 được giữ nguyên byte khi đưa vào Git. Không có checkpoint hoặc NIfTI trong ZIP,
 nên lần kiểm tra này chỉ đối chiếu metadata, CSV và ảnh, không chạy lại metric từ volume.
 
-ZIP này chưa có kiểm thử Africa và đặc trưng encoder. Phần so sánh ba mô hình trên
-test 55 ca nằm ở ../final_comparison/. Không dùng một seed để kết luận độ ổn định
-giữa nhiều lần huấn luyện.
+Gói test BraTS 2020 ban đầu không chứa kết quả Africa. Bộ kiểm thử Africa hiện đã
+có ở [../africa_external_eval/segformer_b0/](../africa_external_eval/segformer_b0/README.md),
+kèm cấu hình đọc từ checkpoint epoch 11. Chưa có đặc trưng encoder SegFormer.
+Phần so sánh ba mô hình test 55 ca nằm ở ../final_comparison/. Không dùng một seed
+để kết luận độ ổn định giữa nhiều lần huấn luyện.

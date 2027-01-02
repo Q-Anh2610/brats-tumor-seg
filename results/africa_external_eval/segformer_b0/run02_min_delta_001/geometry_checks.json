@@ -1,0 +1,11 @@
+{
+  "n_cases": 146,
+  "all_predictions_checked_against_metadata": true,
+  "checks": [
+    "shape",
+    "affine",
+    "spacing_mm",
+    "header_unit_mm"
+  ],
+  "raw_gt_nifti_crosschecked": false
+}

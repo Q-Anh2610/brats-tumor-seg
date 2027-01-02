@@ -34,6 +34,23 @@ Nguồn:
 - results/segformer_b0/run02_min_delta_001/.
 - results/transunet/run02_seed42/.
 
-Chưa có kiểm định Wilcoxon trong bộ tổng hợp này. Kết quả Africa SegFormer cũng
-chưa được cung cấp, nên chưa tạo bảng Africa ba mô hình hoặc phân tích domain shift
-đầy đủ. Các ô trống trong CSV chi phí có nghĩa là chưa có dữ liệu.
+## Africa, hai mô hình của thành viên B
+
+africa_member_b_comparison.csv ghép ba nhóm của SegFormer và TransUNet trên cùng
+146 ID và cùng phân nhóm 95/51, dùng cùng phương pháp GT khôi phục từ NPZ. SegFormer
+đạt Dice toàn bộ 0.82529, TransUNet đạt 0.79528. Đây là so sánh mô tả, chưa kết luận
+khác biệt có ý nghĩa thống kê hoặc nguyên nhân do riêng kiến trúc.
+
+Cả hai có một dự đoán rỗng ở BraTS-SSA-00215-000. HD95 toàn bộ là inf, các trung bình
+14.292 mm và 16.400 mm chỉ tính trên 145 ca hữu hạn tương ứng. Không bỏ ca lỗi ra
+khỏi mẫu mà không báo rõ, cũng không thay inf bằng 0.
+
+africa_domain_gap_member_b.csv ghi chênh lệch trung bình Dice giữa test BraTS 2020
+và Africa từ dữ liệu từng ca. Đây là hai quần thể bệnh nhân khác nhau, không phải
+độ giảm ghép cặp theo cùng bệnh nhân. GT ở hai nguồn có cách chuẩn bị khác nhau,
+vì vậy không quy toàn bộ chênh lệch cho domain shift hoặc kiến trúc.
+
+Chi phí predict Africa SegFormer đo toàn tiến trình trên T4. TransUNet ghi model
+inference và chuyển CPU/GPU trên L4, loại khôi phục lưới và ghi NIfTI. Không so
+trực tiếp hai số này. Chưa có Wilcoxon hoặc PCA/t-SNE trong bộ tổng hợp này.
+Các ô trống trong CSV chi phí có nghĩa là chưa có dữ liệu.

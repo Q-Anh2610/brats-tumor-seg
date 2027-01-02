@@ -113,3 +113,10 @@ trích xuất đặc trưng encoder cho PCA/t-SNE.
 Đã kiểm tra cú pháp các ô, các cờ CLI và chạy predict bằng mạng SegFormer thật trên
 CPU với checkpoint chưa train cùng dữ liệu giả mang ID Africa. Kiểm tra này xác nhận
 luồng danh sách ca, khôi phục lưới và đơn vị mm, không phải kết quả kiểm thử Africa thật.
+
+
+## Kết quả Africa đã chạy
+
+Bộ kết quả đã giải nén nằm ở [results/africa_external_eval/segformer_b0](../results/africa_external_eval/segformer_b0/README.md).
+Đủ 146 ca, Dice trung bình 0.82529 và một dự đoán rỗng. Xem ghi chú về HD95 vô hạn,
+GT khôi phục từ NPZ và phạm vi đo thời gian trước khi sử dụng trong báo cáo.

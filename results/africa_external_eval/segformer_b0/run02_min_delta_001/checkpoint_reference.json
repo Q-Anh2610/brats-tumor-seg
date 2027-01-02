@@ -1,0 +1,6 @@
+{
+  "checkpoint": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/best_model.pth",
+  "checkpoint_sha256": "72a589916e7351890705abed33eaa964ee38111a8dca14a2b5c4f4f33b609359",
+  "checkpoint_epoch": 11,
+  "fine_tuned_on_africa": false
+}

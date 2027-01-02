@@ -1,0 +1,9 @@
+{
+  "dataset": "africa",
+  "n_cases": 146,
+  "batch_size": 8,
+  "gpu_name": "Tesla T4",
+  "prediction_wall_sec": 257.653616049,
+  "time_scope": "Entire prediction subprocess including checkpoint load, cache preparation, inference, restoration and NIfTI writes. Not comparable to model-only inference seconds per case.",
+  "git_commit": "1c03fa8e47877a17b1acb4f71803d3b4dfc4ce6d"
+}

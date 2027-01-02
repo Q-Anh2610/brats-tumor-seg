@@ -1,0 +1,40 @@
+{
+  "source_zip": "segformer_africa_20270102_085805_811896.zip",
+  "source_zip_sha256": "bdb18139a9e5b34ab8bedda0807f7d0b90e62ab22ac41766c2996d041b0a287a",
+  "source_notebook": "B_test_segformer_africa.ipynb",
+  "source_notebook_sha256": "dd3ff874ca33433c573342a55fc905df781ce6c779b5fcddbb7134b39255fd3c",
+  "original_files_sha256": {
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/per_case.csv": "511f933c04730c2096f2e97fe5dfa1a21c7f07ea49bb69d8a03f6b06916d80e8",
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/summary_by_cohort.csv": "7581e163aa67262a4102efd81c15e56861d6b9ad76e9bb07ca14fbfc0e12d719",
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/eval_manifest.json": "5b9db3f3f63505a8dada504294abab5e571ce1d58615d812dff3ec62758b03f8",
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/config_from_checkpoint.yaml": "da0d03d10659d48317cbd7f78f0abc13f17c23821dc88c6336ddee5c78824dad",
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/checkpoint_reference.json": "1e47895bbe15a2fdec23bf61dc36362ba44f0551a69cbc824a44f50d268461ad",
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/inference_case_list.json": "17a654303ae943e5edf77b67645937720ad1f0cbca5b20075d77af9577634824",
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/prediction_process_cost.json": "49431c553bdab44d77a51d34473450a9084beb8ad94315da07c214b4aa9de132",
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/geometry_checks.json": "e91cf989caadaf584610ad9fdb2f9a1a605752fc697756be787dca0e29c8f198",
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/pred_summary_africa.csv": "945df391c948316b3c1d7ef6b95b4bd045eacc21089bdb51f3e8c981761f9459",
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/figures/africa_overlay_95_Glioma.png": "0863a9adf4b6d0bf3b075bf25fc1b6aeeae0d736df1dd7e28e0865a6e205fc49",
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/figures/africa_overlay_51_OtherNeoplasms.png": "07af32a46da2dcc6bed4891edd73cc2086179ee46ea7fe5c2757dfccc2e95e0c",
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/export_manifest.json": "71a1da6e17db94e076c58969ef4a47d085f6fef31ea9bcb12999492c666e5c43",
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/README_RESULTS.md": "0aa40ccdda11cc7019722ffe75c3176dca29ae209362a8193db8c837d212e9ff"
+  },
+  "checks_passed": [
+    "Six executed code cells with no saved error outputs, AST-identical to published clean notebook",
+    "ZIP CRC, 11 export-manifest SHA256 entries, all 13 original files retained byte-for-byte, PNG integrity",
+    "146 unique case IDs, matching inference list and prediction summary, cohort counts 95/51",
+    "Rounded cohort summaries recomputed from per-case values with sample SD ddof=1",
+    "Same patient IDs, cohort assignments and declared GT source method as TransUNet Africa",
+    "Checkpoint reference epoch 11, model/seed/loss/threshold consistent with primary run",
+    "Geometry check log reports all 146 predictions checked against metadata"
+  ],
+  "empty_prediction_cases": [
+    "BraTS-SSA-00215-000"
+  ],
+  "limitations": [
+    "No raw GT, NIfTI predictions or checkpoint supplied. Did not independently rerun geometry or metrics from volumes or verify the actual checkpoint bytes.",
+    "GT Africa is restored nearest from NPZ 224, not directly checked against raw NIfTI GT.",
+    "All-146 HD95 is inf, finite-only mean excludes the one empty prediction and must be labeled as 145 cases.",
+    "Recorded prediction wall time includes full subprocess on Tesla T4, not comparable to model-only inference on L4.",
+    "No encoder feature CSV, no paired statistical significance or multiseed stability claim in this import."
+  ]
+}

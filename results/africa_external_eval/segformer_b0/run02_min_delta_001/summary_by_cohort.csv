@@ -1,0 +1,4 @@
+cohort,n_cases,n_pred_empty,n_hd95_finite,dice_mean,dice_sd,dice_median,iou_mean,iou_sd,hd95_mean_all,hd95_sd_all,hd95_mean_finite,hd95_sd_finite,hd95_median_finite
+Africa_95_Glioma,95,1,94,0.86572,0.13502,0.91329,0.78121,0.15574,inf,N/A,10.365,13.923,5.0
+Africa_51_OtherNeoplasms,51,0,51,0.74997,0.21191,0.83453,0.63732,0.22753,21.53,19.591,21.53,19.591,14.0
+Africa_All_146,146,1,145,0.82529,0.17427,0.89931,0.73095,0.19574,inf,N/A,14.292,16.943,6.633

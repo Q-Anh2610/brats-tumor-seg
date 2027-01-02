@@ -1,0 +1,19 @@
+{
+  "model": "segformer_b0",
+  "dataset": "africa",
+  "n_cases": 146,
+  "source_checkpoint_sha256": "72a589916e7351890705abed33eaa964ee38111a8dca14a2b5c4f4f33b609359",
+  "files": {
+    "per_case.csv": "511f933c04730c2096f2e97fe5dfa1a21c7f07ea49bb69d8a03f6b06916d80e8",
+    "summary_by_cohort.csv": "7581e163aa67262a4102efd81c15e56861d6b9ad76e9bb07ca14fbfc0e12d719",
+    "eval_manifest.json": "5b9db3f3f63505a8dada504294abab5e571ce1d58615d812dff3ec62758b03f8",
+    "config_from_checkpoint.yaml": "da0d03d10659d48317cbd7f78f0abc13f17c23821dc88c6336ddee5c78824dad",
+    "checkpoint_reference.json": "1e47895bbe15a2fdec23bf61dc36362ba44f0551a69cbc824a44f50d268461ad",
+    "inference_case_list.json": "17a654303ae943e5edf77b67645937720ad1f0cbca5b20075d77af9577634824",
+    "prediction_process_cost.json": "49431c553bdab44d77a51d34473450a9084beb8ad94315da07c214b4aa9de132",
+    "geometry_checks.json": "e91cf989caadaf584610ad9fdb2f9a1a605752fc697756be787dca0e29c8f198",
+    "pred_summary_africa.csv": "945df391c948316b3c1d7ef6b95b4bd045eacc21089bdb51f3e8c981761f9459",
+    "figures/africa_overlay_95_Glioma.png": "0863a9adf4b6d0bf3b075bf25fc1b6aeeae0d736df1dd7e28e0865a6e205fc49",
+    "figures/africa_overlay_51_OtherNeoplasms.png": "07af32a46da2dcc6bed4891edd73cc2086179ee46ea7fe5c2757dfccc2e95e0c"
+  }
+}
