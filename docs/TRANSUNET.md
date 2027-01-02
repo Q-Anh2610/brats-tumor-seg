@@ -68,7 +68,7 @@ không yêu cầu upload ZIP. Upload `kaggle.json` của tài khoản có quyề
 1. Chọn GPU T4/L4, mount Drive, cài requirements.
 2. Tải dữ liệu và kiểm tra đủ ca/metadata, không trùng split.
 3. Nếu cần, bật `DO_SMOKE=True` để chạy thử 2 epoch vào thư mục riêng.
-4. Chạy train chính thức vào `MyDrive/brats_final_transunet/run01_seed42`.
+4. Chạy train chính thức vào `MyDrive/brats_final_transunet/run02_seed42`.
 5. Predict test 55 ca; script ghi mask NIfTI với đơn vị mm và thời gian inference.
 6. Dùng NIfTI gốc để eval và overlay. Có thể chỉ định raw có sẵn trên Drive;
    nếu chưa có, notebook có bước tải dữ liệu gốc, cần đủ dung lượng ổ tạm.
@@ -217,3 +217,34 @@ python -u -m src.train.train_transunet --data-dir /content/data --output-dir /co
 python -u -m src.train.train_transunet --data-dir /content/data --output-dir /path/to/new_run --stop-after-epoch 5
 python -m unittest discover -s tests -p "test_transunet_resume.py" -v
 ```
+
+
+## Chạy đầy đủ thí nghiệm bổ sung trong notebook
+
+Sau khi phiên chính hoàn thành, chạy lần lượt năm ô cuối notebook:
+
+1. Chuẩn bị chung và định nghĩa `run_experiment`, lấy cấu hình cùng bản split đã lưu của `DRIVE_CKPT`.
+2. Dice thuần seed 42 vào `dice_only_seed42` để đối chiếu với Dice+BCE của phiên chính.
+3. Dice+BCE seed 123 và 2024 vào `run_seed123`, `run_seed2024`, không đổi split bệnh nhân.
+4. Kiểm thử Africa bằng best checkpoint của phiên chính, không fine-tune.
+5. Tổng hợp `transunet_extra_comparison.csv`, phân biệt SD giữa bệnh nhân và SD giữa các seed.
+
+Các ô bổ sung chạy thật khi thực thi, gồm ba phiên train mới. Có thể chạy riêng seed 123
+rồi seed 2024 bằng cách đổi danh sách trong ô seed. Không chọn seed theo điểm test.
+Nếu mở runtime mới, mount Drive và chuẩn bị lại môi trường, dữ liệu cùng raw test.
+Đặt `RUN_TRAINING=False`, `RUN_PREDICTION=False` ở phần chính để dùng kết quả đã có.
+
+Mỗi phiên bổ sung tự resume từ `last_model.pth` của chính thư mục đó. Không truyền
+`--loss` khi resume. Epoch bị ngắt giữa chừng chạy lại từ checkpoint hoàn thành gần nhất.
+Sau khi train hoàn thành hoặc dừng sớm, hàm chạy predict 55 ca, kiểm tra hình học,
+đánh giá, vẽ sáu overlay và xuất ZIP CSV/JSON/hình. Mỗi lần xử lý kết quả tạo thư mục
+predict/eval có timestamp mới, không ghi lẫn dự đoán dở. `extra_results.json` trỏ đến
+bộ kết quả hoàn thành gần nhất. Các checkpoint và mask tiếp tục lưu trên Drive.
+
+Africa được tải khi còn thiếu, kiểm tra đủ 146 ca và hai nhóm 95/51. ZIP Africa
+tách khỏi ZIP test BraTS 2020, có chi phí inference và đặc trưng encoder. Ground truth
+Africa được khôi phục nearest từ NPZ 224, chưa đối chiếu GT NIfTI gốc. Khi báo cáo
+phải nêu rõ hạn chế này. Phần bổ sung chưa tự thực hiện PCA/t-SNE hoặc Wilcoxon.
+
+`run_live` tự báo lỗi khi tiến trình thất bại, không nhận tham số `check=True`.
+Tham số này chỉ giữ ở những lệnh dùng `subprocess.run`.
