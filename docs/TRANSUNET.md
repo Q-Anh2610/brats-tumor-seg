@@ -56,9 +56,9 @@ src/eval/evaluate.py và src/viz/overlay.py. Không sửa code SegFormer/U-Net++
   Mọi mức tăng Dice vẫn được lưu checkpoint tốt nhất, kể cả dưới min_delta.
 - Chọn checkpoint bằng Dice theo ca trên lưới 224 như baseline. Điểm chính thức
   lấy từ evaluate trên NIfTI gốc; không dùng test hoặc Africa chọn tham số.
-- Có seed train 42/123/2024; chỉ đổi seed train, không tạo lại split. Giữ cùng
-  môi trường và các thiết lập augmentation để so sánh. Seed không bảo đảm kết quả
-  xác định tuyệt đối giữa phần cứng/thư viện; pipeline augmentation chung còn có RNG riêng.
+- Notebook dùng seed train 42 cho phiên chính và ablation loss, không train thêm
+  seed 123/2024. Giữ nguyên split bệnh nhân. Seed không bảo đảm kết quả xác định
+  tuyệt đối giữa phần cứng/thư viện; pipeline augmentation chung còn có RNG riêng.
 
 ## Chạy Colab
 
@@ -111,13 +111,11 @@ khôi phục lưới và ghi NIfTI. Khi so sánh các mô hình cần thống nh
 `run_manifest.json` và overlay từ module eval/viz mới là bộ kết quả chính thức
 trên BraTS 2020. Giữ checkpoint và NIfTI trên Drive; chỉ đưa CSV/JSON/hình lên Git.
 
-## Ablation, seed và domain shift
+## Ablation loss và domain shift
 
 ```bash
 # Dice thuần: cùng split, seed và kiến trúc, thư mục riêng.
 python -m src.train.train_transunet --data-dir /content/data --output-dir /content/drive/MyDrive/brats_final_transunet/dice_only_seed42 --seed 42 --loss dice
-# Seed khác, không thay split.
-python -m src.train.train_transunet --data-dir /content/data --output-dir /content/drive/MyDrive/brats_final_transunet/run_seed123 --seed 123
 # Dự đoán Africa, không fine-tune.
 python -m src.train.predict_transunet --checkpoint /path/to/best_model.pth --data-dir /content/africa_data --dataset africa --cache-dir /content/africa_npy_cache --out-dir /path/to/africa_preds --save-features
 ```
@@ -221,16 +219,17 @@ python -m unittest discover -s tests -p "test_transunet_resume.py" -v
 
 ## Chạy đầy đủ thí nghiệm bổ sung trong notebook
 
-Sau khi phiên chính hoàn thành, chạy lần lượt năm ô cuối notebook:
+Sau khi phiên chính hoàn thành, chạy lần lượt bốn ô cuối notebook:
 
 1. Chuẩn bị chung và định nghĩa `run_experiment`, lấy cấu hình cùng bản split đã lưu của `DRIVE_CKPT`.
 2. Dice thuần seed 42 vào `dice_only_seed42` để đối chiếu với Dice+BCE của phiên chính.
-3. Dice+BCE seed 123 và 2024 vào `run_seed123`, `run_seed2024`, không đổi split bệnh nhân.
-4. Kiểm thử Africa bằng best checkpoint của phiên chính, không fine-tune.
-5. Tổng hợp `transunet_extra_comparison.csv`, phân biệt SD giữa bệnh nhân và SD giữa các seed.
+3. Kiểm thử Africa bằng best checkpoint của phiên chính, không fine-tune.
+4. Tổng hợp `transunet_extra_comparison.csv`, so sánh Dice+BCE và Dice thuần cùng seed 42.
 
-Các ô bổ sung chạy thật khi thực thi, gồm ba phiên train mới. Có thể chạy riêng seed 123
-rồi seed 2024 bằng cách đổi danh sách trong ô seed. Không chọn seed theo điểm test.
+Chỉ ablation Dice thuần cần train riêng. Nếu đã hoàn thành ablation và có đủ kết quả,
+bỏ qua ô train ablation để chuyển đến Africa. Notebook không chạy thêm seed.
+Kết quả hiện có không dùng để kết luận độ ổn định giữa nhiều seed. SD trong bảng
+đánh giá là SD giữa bệnh nhân, không phải SD giữa các lần train.
 Nếu mở runtime mới, mount Drive và chuẩn bị lại môi trường, dữ liệu cùng raw test.
 Đặt `RUN_TRAINING=False`, `RUN_PREDICTION=False` ở phần chính để dùng kết quả đã có.
 
