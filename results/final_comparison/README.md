@@ -11,8 +11,9 @@ bệnh nhân, cùng shape, spacing và công thức metric. SD tính giữa bệ
 U-Net++ trong bảng là baseline 2D, không phải 2.5D hoặc phiên sau hậu xử lý.
 
 U-Net++ 2D có Dice và IoU trung bình cao nhất trong ba phiên này. SegFormer-B0 có
-HD95 trung bình thấp nhất và số tham số nhỏ nhất. Đây là so sánh mô tả trên một
-seed, chưa kết luận ý nghĩa thống kê hoặc độ ổn định giữa các lần train.
+HD95 trung bình thấp nhất và số tham số nhỏ nhất. Bảng này mô tả một seed
+train. Kiểm định ghép cặp đã có trong statistics_domain_run01, không có đánh giá
+độ ổn định giữa nhiều seed train.
 
 architecture_test55.csv chứa trung bình, SD và trung vị tính từ các bảng per_case.
 architecture_compute_cost.csv giữ nguyên số đo đã ghi và để trống số liệu chưa có.
@@ -38,8 +39,8 @@ Nguồn:
 
 africa_member_b_comparison.csv ghép ba nhóm của SegFormer và TransUNet trên cùng
 146 ID và cùng phân nhóm 95/51, dùng cùng phương pháp GT khôi phục từ NPZ. SegFormer
-đạt Dice toàn bộ 0.82529, TransUNet đạt 0.79528. Đây là so sánh mô tả, chưa kết luận
-khác biệt có ý nghĩa thống kê hoặc nguyên nhân do riêng kiến trúc.
+đạt Dice toàn bộ 0.82529, TransUNet đạt 0.79528. Kiểm định ghép cặp có trong
+statistics_domain_run01. Không quy nguyên nhân chênh lệch cho riêng kiến trúc.
 
 Cả hai có một dự đoán rỗng ở BraTS-SSA-00215-000. HD95 toàn bộ là inf, các trung bình
 14.292 mm và 16.400 mm chỉ tính trên 145 ca hữu hạn tương ứng. Không bỏ ca lỗi ra
@@ -52,5 +53,15 @@ vì vậy không quy toàn bộ chênh lệch cho domain shift hoặc kiến tr�
 
 Chi phí predict Africa SegFormer đo toàn tiến trình trên T4. TransUNet ghi model
 inference và chuyển CPU/GPU trên L4, loại khôi phục lưới và ghi NIfTI. Không so
-trực tiếp hai số này. Chưa có Wilcoxon hoặc PCA/t-SNE trong bộ tổng hợp này.
-Các ô trống trong CSV chi phí có nghĩa là chưa có dữ liệu.
+trực tiếp hai số này. Các ô trống trong CSV chi phí có nghĩa là chưa có dữ liệu.
+
+## Kiểm định thống kê và domain shift đã có
+
+Xem [statistics_domain_run01/KEY_FINDINGS.md](statistics_domain_run01/KEY_FINDINGS.md)
+để đọc các kết luận từ Wilcoxon, ablation loss, PCA/t-SNE và tương quan đặc trưng.
+README_RESULTS.md của run ghi rõ family Holm, 99999 hoán vị, cách loại cặp HD95
+không hữu hạn và giới hạn fit PCA trên 55 source test vectors.
+
+Code tái lập: src/analysis/stats_and_domain.py. Notebook CPU:
+notebooks/B_domain_shift_wilcoxon.ipynb. Không cần tải MRI hoặc train lại mô hình.
+U-Net++ Africa +LCC chỉ có trong bảng thăm dò riêng vì khác hậu xử lý.

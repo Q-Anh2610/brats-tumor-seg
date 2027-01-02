@@ -1,0 +1,108 @@
+{
+  "created_utc": "2027-01-02T09:32:23.882012+00:00",
+  "python": "3.13.17",
+  "versions": {
+    "numpy": "2.6.0",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "matplotlib": "3.11.2"
+  },
+  "script_sha256_lf": "f5ddc1d228841efe3bbcfb2fc858c7051d60a827191350e3f6b56cda1ac189f2",
+  "seed": 42,
+  "resamples": 99999,
+  "tsne": true,
+  "inputs": {
+    "configs/splits.json": {
+      "sha256_raw": "c46bad3fc587f7b90e788f80993ffd44373fc00667ab42809dec1e682953763b",
+      "sha256_lf": "90119e833025c43fc827aecc04fe79687850b88ef15eb8ed39df5dd4986a4c3b"
+    },
+    "results/unetpp_2d/eval_run02/per_case.csv": {
+      "sha256_raw": "912ec55ae49bc91672501ab30c43413f0b4ffc94e0c7ed0306927691c72c1b9c",
+      "sha256_lf": "83a3b6901153a1287dde179681b64433d3bdf65433993a530815d457c8bb29ae"
+    },
+    "results/segformer_b0/run02_min_delta_001/eval_test/per_case.csv": {
+      "sha256_raw": "c443841812be989fd95f5a31902abc532bf3306ab4c5f153d21c867c48447a3b",
+      "sha256_lf": "2f4c8eb7fa4ac0469f1bc79ea5dd2ea75f916740ebb9ead2d365e6f86af36f4d"
+    },
+    "results/transunet/run02_seed42/eval_test/per_case.csv": {
+      "sha256_raw": "27b58dc9c55c705d5df8e0ab85c292c28f934f55988394c985ebb1c7f136cd0d",
+      "sha256_lf": "072de0d45ef71801ad4a9473f6551f55b5f02e2e0aacaeb73414bec6e4331692"
+    },
+    "results/unetpp_2d/eval_run02/run_manifest.json": {
+      "sha256_raw": "cc1d5cea3dd08a160d50feffdacd259edc4507901a8e55b6078d96d84f5e72b5",
+      "sha256_lf": "017f1e1599ae4a5ea438576749f85567897568055ae3a17733bacc61ae8bee03"
+    },
+    "results/segformer_b0/run02_min_delta_001/eval_test/run_manifest.json": {
+      "sha256_raw": "2ebb8ff4f566a25fb5d2bf3ab9e1973c8ef03640c235678f404c7f5b73d39179",
+      "sha256_lf": "2ebb8ff4f566a25fb5d2bf3ab9e1973c8ef03640c235678f404c7f5b73d39179"
+    },
+    "results/transunet/run02_seed42/eval_test/run_manifest.json": {
+      "sha256_raw": "6162cb6c64321ed8011abe60909f405ca6678e1771562315a4bb1817dcf40b4f",
+      "sha256_lf": "6162cb6c64321ed8011abe60909f405ca6678e1771562315a4bb1817dcf40b4f"
+    },
+    "results/transunet/dice_only_seed42/eval_test/per_case.csv": {
+      "sha256_raw": "76637011bfe7cade262ea4777354f0d0f6643f3cd5be9f24c0dcf280705627a4",
+      "sha256_lf": "0d1ba904d2107d2a9c9702be0f6a55c098836023659cd1bcfc3a9606653b0ceb"
+    },
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/inference_case_list.json": {
+      "sha256_raw": "17a654303ae943e5edf77b67645937720ad1f0cbca5b20075d77af9577634824",
+      "sha256_lf": "17a654303ae943e5edf77b67645937720ad1f0cbca5b20075d77af9577634824"
+    },
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/per_case.csv": {
+      "sha256_raw": "511f933c04730c2096f2e97fe5dfa1a21c7f07ea49bb69d8a03f6b06916d80e8",
+      "sha256_lf": "511f933c04730c2096f2e97fe5dfa1a21c7f07ea49bb69d8a03f6b06916d80e8"
+    },
+    "results/africa_external_eval/transunet/run02_seed42/per_case.csv": {
+      "sha256_raw": "9e4f6ba5c522e1dfd4e2df48512665517cf2efd6afb38786cddbc9f4da2e7f49",
+      "sha256_lf": "9e4f6ba5c522e1dfd4e2df48512665517cf2efd6afb38786cddbc9f4da2e7f49"
+    },
+    "results/africa_external_eval/segformer_b0/run02_min_delta_001/eval_manifest.json": {
+      "sha256_raw": "5b9db3f3f63505a8dada504294abab5e571ce1d58615d812dff3ec62758b03f8",
+      "sha256_lf": "5b9db3f3f63505a8dada504294abab5e571ce1d58615d812dff3ec62758b03f8"
+    },
+    "results/africa_external_eval/transunet/run02_seed42/eval_manifest.json": {
+      "sha256_raw": "72c8b418051a62a6f526f12220c8ee142302ae2a61f2d8781ef3e1683442482a",
+      "sha256_lf": "72c8b418051a62a6f526f12220c8ee142302ae2a61f2d8781ef3e1683442482a"
+    },
+    "results/africa_external_eval/unetpp/unetpp_2d_eval_lcc/per_case.csv": {
+      "sha256_raw": "30e215372bc200c5d0a43a7fd7688ec59d16444750a0dc8f69c2160462f88f2b",
+      "sha256_lf": "a212fdcfe6942b4b8bba7bdc20ab5527feafc2f6d9c45fbc1dc83d613489724c"
+    },
+    "results/africa_external_eval/unetpp/unetpp_2d_eval_lcc/eval_manifest.json": {
+      "sha256_raw": "dcf984180263512bd3bed8f0bcf3478fb3981cb0f88a495229c1e085e80e96c7",
+      "sha256_lf": "1aff2c23228a8c85a5994c38fd5b2fa2ca0154fdbdde3dd42f5e1784383dba51"
+    },
+    "results/transunet/run02_seed42/encoder_features_test.csv": {
+      "sha256_raw": "5b64cb9f4ccb24034fa182a63c3ad78ccf908e2b22b9d9f2a109d8dad6582ca3",
+      "sha256_lf": "20c469a0558a0ac36b0f32ee72fdd5e8b883d1ed2f8528e50022e4feae35b762"
+    },
+    "results/africa_external_eval/transunet/run02_seed42/encoder_features_africa.csv": {
+      "sha256_raw": "8137812823d95ca2ccef1b9c4748f7db285b67359bfa562e3a72e1b9b2d3871b",
+      "sha256_lf": "b4863173ba4fa3d865ce08646e686bf459b652af0866a8de0e0a397b1d8f8e86"
+    },
+    "results/transunet/run02_seed42/inference_cost.json": {
+      "sha256_raw": "fdedff261ee0942985443c44082c9a45d540319debdd59da8eb393ace7559774",
+      "sha256_lf": "fdedff261ee0942985443c44082c9a45d540319debdd59da8eb393ace7559774"
+    },
+    "results/africa_external_eval/transunet/run02_seed42/inference_cost_africa.json": {
+      "sha256_raw": "d3d5125dd1c144da2ed1d292905cdc99ea547f27f804e55c3e1aba0c1ef67d19",
+      "sha256_lf": "d3d5125dd1c144da2ed1d292905cdc99ea547f27f804e55c3e1aba0c1ef67d19"
+    },
+    "results/africa/africa_compare_run01/inputs/eda_africa_cases.csv": {
+      "sha256_raw": "cb044c09cf857085bdba04875bf0b13526d432afb1e016b8f56f61195187dca9",
+      "sha256_lf": "c3fb3a9d373b2b7460a4bf7ef7c4baafdbedd1d19fcbb9c5870b44112ceab291"
+    }
+  },
+  "wilcoxon": {
+    "alternative": "two-sided",
+    "zero_method": "pratt",
+    "difference_round_decimals": 12,
+    "method": "PermutationMethod",
+    "hd95_policy": "paired finite only with excluded IDs reported"
+  },
+  "n_test": 55,
+  "n_africa": 146,
+  "pca_fit_n_source_test": 55,
+  "encoder": "TransUNet 768D, same checkpoint"
+}
