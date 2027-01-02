@@ -1,0 +1,56 @@
+[
+  {
+    "case_id": "BraTS20_Training_048",
+    "group": "low",
+    "ras_axial_slice": 51,
+    "selection": "largest GT area, fallback prediction, then brain",
+    "dice_3d": 0.607683187099834,
+    "channel": "flair",
+    "figure": "low_BraTS20_Training_048_ras_z051.png"
+  },
+  {
+    "case_id": "BraTS20_Training_058",
+    "group": "low",
+    "ras_axial_slice": 63,
+    "selection": "largest GT area, fallback prediction, then brain",
+    "dice_3d": 0.716932423995005,
+    "channel": "flair",
+    "figure": "low_BraTS20_Training_058_ras_z063.png"
+  },
+  {
+    "case_id": "BraTS20_Training_186",
+    "group": "median",
+    "ras_axial_slice": 77,
+    "selection": "largest GT area, fallback prediction, then brain",
+    "dice_3d": 0.9175330326480646,
+    "channel": "flair",
+    "figure": "median_BraTS20_Training_186_ras_z077.png"
+  },
+  {
+    "case_id": "BraTS20_Training_215",
+    "group": "median",
+    "ras_axial_slice": 61,
+    "selection": "largest GT area, fallback prediction, then brain",
+    "dice_3d": 0.9178468259000916,
+    "channel": "flair",
+    "figure": "median_BraTS20_Training_215_ras_z061.png"
+  },
+  {
+    "case_id": "BraTS20_Training_112",
+    "group": "high",
+    "ras_axial_slice": 69,
+    "selection": "largest GT area, fallback prediction, then brain",
+    "dice_3d": 0.963301501078002,
+    "channel": "flair",
+    "figure": "high_BraTS20_Training_112_ras_z069.png"
+  },
+  {
+    "case_id": "BraTS20_Training_347",
+    "group": "high",
+    "ras_axial_slice": 101,
+    "selection": "largest GT area, fallback prediction, then brain",
+    "dice_3d": 0.9691441740903248,
+    "channel": "flair",
+    "figure": "high_BraTS20_Training_347_ras_z101.png"
+  }
+]

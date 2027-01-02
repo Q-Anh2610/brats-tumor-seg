@@ -1,0 +1,1085 @@
+{
+  "created_utc": "2027-01-01T11:03:26.139410+00:00",
+  "command": [
+    "/content/brats-tumor-seg/src/eval/evaluate.py",
+    "--raw-dir",
+    "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData",
+    "--pred-dir",
+    "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d",
+    "--splits",
+    "configs/splits.json",
+    "--split-name",
+    "test",
+    "--out-dir",
+    "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/eval_test"
+  ],
+  "git_commit": "40280f042f98d402148bb263e1fbb6478b8da769",
+  "git_status": "?? kaggle.json",
+  "python": "3.13.18",
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "nibabel": "5.5.0"
+  },
+  "split_name": "test",
+  "split_sha256": "90119e833025c43fc827aecc04fe79687850b88ef15eb8ed39df5dd4986a4c3b",
+  "scope": "full_split",
+  "n_cases": 55,
+  "expected_split_cases": 55,
+  "assume_unknown_mm": false,
+  "metrics": {
+    "hd95": "max(p95(P->G),p95(G->P)), linear percentile, 6-connectivity",
+    "sd_ddof": 1,
+    "grid": "original",
+    "threshold": "already binary, no new threshold"
+  },
+  "n_gt_empty": 0,
+  "n_pred_empty": 0,
+  "inputs": [
+    {
+      "case_id": "BraTS20_Training_004",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_004/BraTS20_Training_004_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_004_pred_wt.nii.gz",
+      "gt_sha256": "f64c6ce007c614599391d4257a0b2f1d6f12258743f42445cf94965fbd882967",
+      "pred_sha256": "088c1ebdbf1bc825c130bb3e1eb4e7be6900048a0390d9533f06d601030f5aca"
+    },
+    {
+      "case_id": "BraTS20_Training_013",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_013/BraTS20_Training_013_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_013_pred_wt.nii.gz",
+      "gt_sha256": "25bff3b50af82f09dee53bdb9d4010ca3be1ef81d76f3d8f13e51f96f605126a",
+      "pred_sha256": "a3e9cc84c6284ce3ececfe714a2e52f8433fc824af1401075a7622ee4aecdc41"
+    },
+    {
+      "case_id": "BraTS20_Training_014",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_014/BraTS20_Training_014_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_014_pred_wt.nii.gz",
+      "gt_sha256": "ae47e970a97e48679e1c24504cb77ab5c59c218211fb0d07198d9f3c9e481f96",
+      "pred_sha256": "ca86eb0f0a2326d62bcb074981c14d3fcc6f17bb33a5fe9ac00e2c641c250b98"
+    },
+    {
+      "case_id": "BraTS20_Training_016",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_016/BraTS20_Training_016_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_016_pred_wt.nii.gz",
+      "gt_sha256": "4c92be0efe9521ec11247a8910aa8e5eccc3e993a7d251c9f0bcc74d358d7041",
+      "pred_sha256": "6822200fdaec47194d966e704fc46c460c9596a8663a8cffee06eb0d9e6d0033"
+    },
+    {
+      "case_id": "BraTS20_Training_017",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_017/BraTS20_Training_017_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_017_pred_wt.nii.gz",
+      "gt_sha256": "74035f2b9aa2b8449dae37779e0d586e4052c217a6da382c2cf1ce7f2612845e",
+      "pred_sha256": "e2341193ca74d933c32701667da1aaca381eb3210af43465725b810368b4f1de"
+    },
+    {
+      "case_id": "BraTS20_Training_023",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_023/BraTS20_Training_023_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_023_pred_wt.nii.gz",
+      "gt_sha256": "f0f6e63b79263edf525f25c0190bd64261c2bc773532a1dc4e52bf01555028d5",
+      "pred_sha256": "6c01c3a5c3f2b13da7b3f0a5cce82519a14145de40879d972e6976d6a7082a37"
+    },
+    {
+      "case_id": "BraTS20_Training_041",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_041/BraTS20_Training_041_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_041_pred_wt.nii.gz",
+      "gt_sha256": "81dece4a83df05f08994a83761accfdb0728d348f0d31c9e252021d81ac524ff",
+      "pred_sha256": "b76b4ca80a21ab5039061d58a6dbbfbee41e224082754d0570188df2261b26ef"
+    },
+    {
+      "case_id": "BraTS20_Training_045",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_045/BraTS20_Training_045_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_045_pred_wt.nii.gz",
+      "gt_sha256": "9753a8d7a90743d378d9fcbe69730680bf5830cb253002511750b1b114ff166d",
+      "pred_sha256": "6c4b467c2cb9c90f7812c3c35d291c9c65fcf57304069687c085c929b85c06a4"
+    },
+    {
+      "case_id": "BraTS20_Training_048",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_048/BraTS20_Training_048_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_048_pred_wt.nii.gz",
+      "gt_sha256": "c2e45b9d3ff0546cfbe3d7af137870cfda84759f63e6dc3531d1a903805eff65",
+      "pred_sha256": "8cbe630d08bdaf32f287acffd83c5314cc4ac577484fa3a3ea8a28870ae38bfd"
+    },
+    {
+      "case_id": "BraTS20_Training_050",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_050/BraTS20_Training_050_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_050_pred_wt.nii.gz",
+      "gt_sha256": "c4a39253712dd19d6ea0218af3b9e5f5f1b04ce99e923f57a285374c5c56e3c8",
+      "pred_sha256": "11130097ec9dd9c794b285756d969586307686cc761cea4d6758c7a51aa7ed49"
+    },
+    {
+      "case_id": "BraTS20_Training_053",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_053/BraTS20_Training_053_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_053_pred_wt.nii.gz",
+      "gt_sha256": "b26b3abd7be71bc5f6309f8867e72513e425fa0100ffe383b6bc45a75fba82e9",
+      "pred_sha256": "fc11d02e6c7c27f7e67672b7911335269e94b29872b8d582400f8c1b530d8b17"
+    },
+    {
+      "case_id": "BraTS20_Training_058",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_058/BraTS20_Training_058_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_058_pred_wt.nii.gz",
+      "gt_sha256": "c82c9f22d9c82e8257b859a780e24941081a631b748856b760c2b2f8ba3a30bd",
+      "pred_sha256": "06cc39d90a00d259c43296d64143c29ee4e4b1dc36f35f846741f7d6f93ef34b"
+    },
+    {
+      "case_id": "BraTS20_Training_064",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_064/BraTS20_Training_064_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_064_pred_wt.nii.gz",
+      "gt_sha256": "71f919143419ae1d2b21e6d80df2e626cca2309e78b3cb12a4fbc8b703a8e0ff",
+      "pred_sha256": "38c4528844cf351c885326559f3fe6c7ea6196ad25c40ecfa9164f3bb1b46549"
+    },
+    {
+      "case_id": "BraTS20_Training_072",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_072/BraTS20_Training_072_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_072_pred_wt.nii.gz",
+      "gt_sha256": "0c713e80ead354d8887d6e7b67d827551a2978912af51d5217e980a738c28ecd",
+      "pred_sha256": "579a5ff229e3211047bead522c89c60cd2a584f66b1a5459b90faa55f96a0264"
+    },
+    {
+      "case_id": "BraTS20_Training_080",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_080/BraTS20_Training_080_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_080_pred_wt.nii.gz",
+      "gt_sha256": "641f7e360c27813b059ab2d28bc1f4dcde75537545eca610b547404ff82c8f8a",
+      "pred_sha256": "9b911ba5314422f9f59c2984a3c24173dba492e15a758f0e4d0217f42357f0ef"
+    },
+    {
+      "case_id": "BraTS20_Training_082",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_082/BraTS20_Training_082_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_082_pred_wt.nii.gz",
+      "gt_sha256": "a3a6011a46aea7763002e1b7d25f253fe5ede36fd3bae9cea80b15bc71d70e15",
+      "pred_sha256": "618764459bf3a05bcdc263e1a14cb8d931a1be5bcd7ea317e066b95f9fbf25b7"
+    },
+    {
+      "case_id": "BraTS20_Training_102",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_102/BraTS20_Training_102_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_102_pred_wt.nii.gz",
+      "gt_sha256": "78620628c16f06d7f554851bddf75625f164e672f3b8c4fb103d63c620914bb1",
+      "pred_sha256": "d455e03d23e92d40857acd6f6ef520609d15616deeb24f1a01e906eca79a09c4"
+    },
+    {
+      "case_id": "BraTS20_Training_111",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_111/BraTS20_Training_111_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_111_pred_wt.nii.gz",
+      "gt_sha256": "846b788ae250061c00ba8abcd502ecacc69f67d1a159ed66b2f2a528aa07f6bd",
+      "pred_sha256": "18d2d6c93afe982c33f9bb15aa36235dceac97657fff59d4a5c48132c779ba85"
+    },
+    {
+      "case_id": "BraTS20_Training_112",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_112/BraTS20_Training_112_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_112_pred_wt.nii.gz",
+      "gt_sha256": "ce32464f660a8ed7630e0004952e58a8bce0a0f6c5de155212f0619c351345ed",
+      "pred_sha256": "02b607853b9f850ecba6bafa9d91662ca9a47570f2daee02a98f183e5b2774fc"
+    },
+    {
+      "case_id": "BraTS20_Training_113",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_113/BraTS20_Training_113_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_113_pred_wt.nii.gz",
+      "gt_sha256": "74cda6dafa8c556227ef923d65c8841bc50c01f4e26e82038beea9e6e5da3b83",
+      "pred_sha256": "e35a456f48b073c68320b3b2b387c1060abb83d00964d8ae1cbf85d20a170b20"
+    },
+    {
+      "case_id": "BraTS20_Training_115",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_115/BraTS20_Training_115_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_115_pred_wt.nii.gz",
+      "gt_sha256": "f1e16448bda655fddec7b31fc87675633f575bdada17eac897332c44368a9ba5",
+      "pred_sha256": "a5d05f5ba27403e8fe9c6b0d0439b251bc0f71688c0b73deab4be86f73aef238"
+    },
+    {
+      "case_id": "BraTS20_Training_120",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_120/BraTS20_Training_120_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_120_pred_wt.nii.gz",
+      "gt_sha256": "f07645324da62621bf37b344a2b62331ae39049b4d9f518521d6dac6de4a28ac",
+      "pred_sha256": "dc9e9f5a07eb5e93d412c665bbbd77856c2f5ab2545b8fc29aebcc03a8a3ef6f"
+    },
+    {
+      "case_id": "BraTS20_Training_126",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_126/BraTS20_Training_126_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_126_pred_wt.nii.gz",
+      "gt_sha256": "405512138dc8b10017a9b261adbf990e189ae3a85dcf6e042ada79783f795246",
+      "pred_sha256": "eab4768ed33144c4a97524c6cab37de95e80d92fc97b217b15c333b2728a05f9"
+    },
+    {
+      "case_id": "BraTS20_Training_136",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_136/BraTS20_Training_136_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_136_pred_wt.nii.gz",
+      "gt_sha256": "bf872fdaf419f7234f40298e496ca07c70a1d3284a50ee5f804c5afdd97df092",
+      "pred_sha256": "0ad335e9602c5289deda13e527e10dbab0bd4a0ef1bc08a694f525c1e4a8567a"
+    },
+    {
+      "case_id": "BraTS20_Training_141",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_141/BraTS20_Training_141_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_141_pred_wt.nii.gz",
+      "gt_sha256": "2b0f9871cc0ceb100a60584fe5eca37229df6329bc35586b0f34eb75e7e05107",
+      "pred_sha256": "6f3929e513992aa788472f582d7dcd027803f2dc2c9a2d1fc533424504a9c358"
+    },
+    {
+      "case_id": "BraTS20_Training_143",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_143/BraTS20_Training_143_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_143_pred_wt.nii.gz",
+      "gt_sha256": "fbdff87100a3fec15786e43219ce88cb9e8d869c9f83b66ca4f259194500db95",
+      "pred_sha256": "ea66dec60fadbb6424a5a52e6146e49eb5f9d018cfe79c598a02d69a7e7675dd"
+    },
+    {
+      "case_id": "BraTS20_Training_151",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_151/BraTS20_Training_151_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_151_pred_wt.nii.gz",
+      "gt_sha256": "3e437c9f34209c1c79c1f021d213fe129d25370892dc10e00d6b144ebe7a0cf4",
+      "pred_sha256": "f8682d6b502cd6f774ec0f43efaf171249be5ffdf9e610ba1207b10134a3e096"
+    },
+    {
+      "case_id": "BraTS20_Training_173",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_173/BraTS20_Training_173_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_173_pred_wt.nii.gz",
+      "gt_sha256": "cb274a809ab3cc1f6190517a95473a81617b2d419e25f13fcaf47b421f3a4f12",
+      "pred_sha256": "cc60c5992e1004a18b880ba9b83caf69ab8cda784556877b877eca338795f8ba"
+    },
+    {
+      "case_id": "BraTS20_Training_175",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_175/BraTS20_Training_175_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_175_pred_wt.nii.gz",
+      "gt_sha256": "15090499017ef1a7912fd8b9c2101b3295f6780bc34ad99c35f5013c87b819a2",
+      "pred_sha256": "fee8b38163dde049ba06102886541a139a1c361136fc1d28ddc1c10b3f8fc83b"
+    },
+    {
+      "case_id": "BraTS20_Training_177",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_177/BraTS20_Training_177_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_177_pred_wt.nii.gz",
+      "gt_sha256": "c928b975ff76df55a87d219f3b1ba39c5403f637948f10bf5409361e577954b5",
+      "pred_sha256": "00bf67a02c32417dbab517a4853d3e0ee84f0ab86962f65bf9b153d863c61100"
+    },
+    {
+      "case_id": "BraTS20_Training_184",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_184/BraTS20_Training_184_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_184_pred_wt.nii.gz",
+      "gt_sha256": "7bd5b57c736fa447ea0ef52ceba2d3b2217663b17f35d432e4745cd4e82a6baf",
+      "pred_sha256": "f6094362a49b17c76f66a42ac4f7111fc3de00111ccbdc452375b5dc26b941e3"
+    },
+    {
+      "case_id": "BraTS20_Training_186",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_186/BraTS20_Training_186_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_186_pred_wt.nii.gz",
+      "gt_sha256": "3bd203485fde0b8c6a5f416732101e9108ee511e52c1fc08e4d97da38d14700b",
+      "pred_sha256": "bdbe798c48725ead1e3ffdf7bade767a81488cb7a1451874afc4b36717f1e124"
+    },
+    {
+      "case_id": "BraTS20_Training_194",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_194/BraTS20_Training_194_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_194_pred_wt.nii.gz",
+      "gt_sha256": "d00ae794fc860809fff91e74b69a6d7bf439592c4458d8efea977af29c6e6cec",
+      "pred_sha256": "0664c3cc672d7bec4e49468111f5ebe3dd6c3ea8b07c71ec749f013df7eae120"
+    },
+    {
+      "case_id": "BraTS20_Training_195",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_195/BraTS20_Training_195_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_195_pred_wt.nii.gz",
+      "gt_sha256": "2b771c520a1a2d87eb6fcb904063804cde3863bd335391431fb02c52fc6ed8c8",
+      "pred_sha256": "187bdfbb9447d399ef50da6269c8d56a37ab3b8396b467fcda6eeb9328e4c90c"
+    },
+    {
+      "case_id": "BraTS20_Training_215",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_215/BraTS20_Training_215_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_215_pred_wt.nii.gz",
+      "gt_sha256": "441671a52670bd5b3065bc8ac5c48aefa298c63195b8aea4adb8847e57cb2aac",
+      "pred_sha256": "1cd26d658f81dbc4a1814caa43e28b2ea17d0edb2e53ad8c1b8b5b40410899ef"
+    },
+    {
+      "case_id": "BraTS20_Training_217",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_217/BraTS20_Training_217_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_217_pred_wt.nii.gz",
+      "gt_sha256": "212d68d953fb3a642e301f67c5b50a36e34ebd94130a2f7058f2a17a98339915",
+      "pred_sha256": "534ba1c47fb39187cf9a1ff7a82e646b5948c8e972b56a0867e07e6c27be9e38"
+    },
+    {
+      "case_id": "BraTS20_Training_230",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_230/BraTS20_Training_230_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_230_pred_wt.nii.gz",
+      "gt_sha256": "11b0d4456022810c84bae0268abcac051efa1be5f3115016d4445c70149826eb",
+      "pred_sha256": "6bb7f66a9b5dbb15791d027978f61cf8226e448362bd0dcb80450b1a49dd0a7c"
+    },
+    {
+      "case_id": "BraTS20_Training_236",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_236/BraTS20_Training_236_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_236_pred_wt.nii.gz",
+      "gt_sha256": "1dda51bc3ac2fadc141fdf1a43ed3ba64706c90a71c4870be891a8a316e6d227",
+      "pred_sha256": "b9cab28e6e8162078cd5ab201161dc17f387f738fde1c556ea2ae177239acf53"
+    },
+    {
+      "case_id": "BraTS20_Training_259",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_259/BraTS20_Training_259_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_259_pred_wt.nii.gz",
+      "gt_sha256": "0c4589085387546ada498392e95e3f391c57cbb654d4c01f232cb43b05e6f723",
+      "pred_sha256": "aff625f7435a029af60bb7187c8ef0e9ac584d0aaada827556f6584450d8c05b"
+    },
+    {
+      "case_id": "BraTS20_Training_275",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_275/BraTS20_Training_275_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_275_pred_wt.nii.gz",
+      "gt_sha256": "9fd26fec0e86f4f3621b00028e5bd93be65a654be7198a0b50f3d543e6f4ba65",
+      "pred_sha256": "60df854dfc518341a41275bd707f626c42aa035e45e084e75c3e5e035458f5a4"
+    },
+    {
+      "case_id": "BraTS20_Training_280",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_280/BraTS20_Training_280_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_280_pred_wt.nii.gz",
+      "gt_sha256": "0a3e68f7092ecad0624aa5014d21d8a04d7a03f700a39a6dc17b9f9a579c2f90",
+      "pred_sha256": "c3e4904bc66f0e6a37acb91bb60ff5f5340e4b7db035a856c08f05b7bbc2b684"
+    },
+    {
+      "case_id": "BraTS20_Training_283",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_283/BraTS20_Training_283_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_283_pred_wt.nii.gz",
+      "gt_sha256": "8eaca1c03175d52a79c44ca7ad0b3e57eedbd086a6bff6c4ba96b21fb48a82f9",
+      "pred_sha256": "a6be0ae3b4cf4b518d4ad6e48d57371df9e631a44c5d95565944569dd380d446"
+    },
+    {
+      "case_id": "BraTS20_Training_288",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_288/BraTS20_Training_288_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_288_pred_wt.nii.gz",
+      "gt_sha256": "f637a01cc6e0519f5bf171e5ad70949f64cbb58ef637d122afa767a77f78cd5f",
+      "pred_sha256": "cc3d039bfe232485a31bdf628237cc25ef6f318768a53bf496c9004f92b14722"
+    },
+    {
+      "case_id": "BraTS20_Training_302",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_302/BraTS20_Training_302_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_302_pred_wt.nii.gz",
+      "gt_sha256": "8c8c2af476246a006b6c9fc2d8ccd7e72992a93822ae20b60017c4af7fba69da",
+      "pred_sha256": "4bda4f77a48472450eeac90154b36e699c1ae4d45884210bbe3d801d18a8c5b4"
+    },
+    {
+      "case_id": "BraTS20_Training_303",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_303/BraTS20_Training_303_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_303_pred_wt.nii.gz",
+      "gt_sha256": "edd9503b6887c07b71cb60279e7707f8e5dd09b32530cf5e50a9a3f31d20918f",
+      "pred_sha256": "d3bc8e54c408e7b75a68cf1c74d8c82bf08b6ff318f8108302fd83a5196a5d84"
+    },
+    {
+      "case_id": "BraTS20_Training_309",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_309/BraTS20_Training_309_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_309_pred_wt.nii.gz",
+      "gt_sha256": "e7c32aca5a89462afbedd9396575b88d425b2bd053b20563d2cd08a5695964cd",
+      "pred_sha256": "3fcd4e5fab4eabb271ec3fcd74d3b4847388753d3b8e1bd4921e420d7cb84963"
+    },
+    {
+      "case_id": "BraTS20_Training_310",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_310/BraTS20_Training_310_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_310_pred_wt.nii.gz",
+      "gt_sha256": "4465401c14a77ff3bca39730394213c4188bfd6a8de5ef0ecc11e91781d7ee38",
+      "pred_sha256": "f00e33e035fedddb75850b04a3effb8d647fb35d489bea5097d8019158e4630e"
+    },
+    {
+      "case_id": "BraTS20_Training_328",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_328/BraTS20_Training_328_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_328_pred_wt.nii.gz",
+      "gt_sha256": "67f45778688c95353d21a1530a969567c3228a8135be9347341d3286ab0a8e54",
+      "pred_sha256": "11cce38fa292ee1d0642c261b789c579a94f405593d931b4ecabb20bb87192c0"
+    },
+    {
+      "case_id": "BraTS20_Training_333",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_333/BraTS20_Training_333_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_333_pred_wt.nii.gz",
+      "gt_sha256": "555f14f97342430a541e3971c2606f10fb46d8a0ce4dbf39302324cbe6f41d0c",
+      "pred_sha256": "685df6c2f8225def50baee0fb844007ef9cce75df3b372cb68287f8c3aa35ff7"
+    },
+    {
+      "case_id": "BraTS20_Training_340",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_340/BraTS20_Training_340_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_340_pred_wt.nii.gz",
+      "gt_sha256": "c75d938939685f3a13343e8b9aaa41ae4235f59e2c78039769c28aa062dbcca2",
+      "pred_sha256": "52256982ff9ef9bbb71cd41017fb6edebe969461807ff9281bdadfa1e5e6aa18"
+    },
+    {
+      "case_id": "BraTS20_Training_347",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_347/BraTS20_Training_347_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_347_pred_wt.nii.gz",
+      "gt_sha256": "6c0b64f8cc82dd3e44f129d504d17ba2575197a50f56ee64824ccac641336dcb",
+      "pred_sha256": "2ef08bc0e52ab3138e426604d8f8336da93c75c15943fb83ec5c946c186a469c"
+    },
+    {
+      "case_id": "BraTS20_Training_354",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_354/BraTS20_Training_354_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_354_pred_wt.nii.gz",
+      "gt_sha256": "2604b235b808cbfffa1f9c212f7c41c300ff17939b16c26c8c5dcb4168363af5",
+      "pred_sha256": "7488a8ce3b9efb94e1844549be16502964996c3081433e197c9d0b201844150a"
+    },
+    {
+      "case_id": "BraTS20_Training_357",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_357/BraTS20_Training_357_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_357_pred_wt.nii.gz",
+      "gt_sha256": "8c3b9fe4937a4dda4a651749adaa612cedbefc0377e52413fba01a80932672ae",
+      "pred_sha256": "7651710956a7d31196c5fc9291599898c09fa69d0cf2f32a477345e09c2d6ec3"
+    },
+    {
+      "case_id": "BraTS20_Training_360",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_360/BraTS20_Training_360_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_360_pred_wt.nii.gz",
+      "gt_sha256": "0f65dec914ef1a9ec5278349ef93398037ff9ddee97ca98e9d55e0a1dc41b53e",
+      "pred_sha256": "612255bfae8652e5b0ca9fc6673af4203743184041171f6496623be99d6dd021"
+    },
+    {
+      "case_id": "BraTS20_Training_362",
+      "shape": [
+        240,
+        240,
+        155
+      ],
+      "spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gt_unit": "mm",
+      "pred_unit": "mm",
+      "gt_path": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_362/BraTS20_Training_362_seg.nii",
+      "pred_path": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_362_pred_wt.nii.gz",
+      "gt_sha256": "ecfd5acb0253b09a0098dd9b9049db4ca9128dc0950c31a42889d4a633091e12",
+      "pred_sha256": "83fd5332f232ececee9c3dda892bf868d1d018dcc0efcd7bdcdeba00b8194dd5"
+    }
+  ]
+}

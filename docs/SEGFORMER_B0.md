@@ -2,7 +2,8 @@
 
 Phần này được phát triển từ `train_unetpp.py`, `predict_3d.py`, `train_config.yaml`
 và notebook `A_02_train_unetpp.ipynb` ở commit `9794cf7` của nhóm.
-Đây là code thí nghiệm, chưa có kết quả huấn luyện trên dữ liệu thật.
+Kết quả thực nghiệm test 55 ca đã có trong [results/segformer_b0](../results/segformer_b0/README.md).
+Xem ghi chú về VRAM train chưa được ghi và phạm vi thời gian khi so sánh chi phí.
 
 ## Tương ứng với code của QA
 

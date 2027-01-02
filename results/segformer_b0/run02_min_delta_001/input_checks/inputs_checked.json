@@ -1,0 +1,341 @@
+{
+  "created_utc": "2027-01-01T10:59:52.200363+00:00",
+  "raw_dir_runtime_only": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData",
+  "pred_dir": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d",
+  "test_count": 55,
+  "split_sha256": "90119e833025c43fc827aecc04fe79687850b88ef15eb8ed39df5dd4986a4c3b",
+  "scope": "file_presence_and_one_case_header_check",
+  "geometry_checked_all_cases": false,
+  "inputs": [
+    {
+      "case_id": "BraTS20_Training_004",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_004/BraTS20_Training_004_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_004/BraTS20_Training_004_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_004_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_013",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_013/BraTS20_Training_013_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_013/BraTS20_Training_013_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_013_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_014",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_014/BraTS20_Training_014_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_014/BraTS20_Training_014_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_014_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_016",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_016/BraTS20_Training_016_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_016/BraTS20_Training_016_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_016_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_017",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_017/BraTS20_Training_017_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_017/BraTS20_Training_017_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_017_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_023",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_023/BraTS20_Training_023_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_023/BraTS20_Training_023_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_023_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_041",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_041/BraTS20_Training_041_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_041/BraTS20_Training_041_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_041_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_045",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_045/BraTS20_Training_045_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_045/BraTS20_Training_045_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_045_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_048",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_048/BraTS20_Training_048_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_048/BraTS20_Training_048_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_048_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_050",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_050/BraTS20_Training_050_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_050/BraTS20_Training_050_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_050_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_053",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_053/BraTS20_Training_053_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_053/BraTS20_Training_053_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_053_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_058",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_058/BraTS20_Training_058_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_058/BraTS20_Training_058_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_058_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_064",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_064/BraTS20_Training_064_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_064/BraTS20_Training_064_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_064_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_072",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_072/BraTS20_Training_072_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_072/BraTS20_Training_072_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_072_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_080",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_080/BraTS20_Training_080_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_080/BraTS20_Training_080_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_080_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_082",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_082/BraTS20_Training_082_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_082/BraTS20_Training_082_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_082_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_102",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_102/BraTS20_Training_102_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_102/BraTS20_Training_102_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_102_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_111",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_111/BraTS20_Training_111_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_111/BraTS20_Training_111_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_111_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_112",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_112/BraTS20_Training_112_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_112/BraTS20_Training_112_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_112_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_113",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_113/BraTS20_Training_113_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_113/BraTS20_Training_113_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_113_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_115",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_115/BraTS20_Training_115_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_115/BraTS20_Training_115_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_115_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_120",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_120/BraTS20_Training_120_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_120/BraTS20_Training_120_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_120_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_126",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_126/BraTS20_Training_126_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_126/BraTS20_Training_126_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_126_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_136",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_136/BraTS20_Training_136_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_136/BraTS20_Training_136_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_136_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_141",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_141/BraTS20_Training_141_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_141/BraTS20_Training_141_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_141_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_143",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_143/BraTS20_Training_143_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_143/BraTS20_Training_143_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_143_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_151",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_151/BraTS20_Training_151_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_151/BraTS20_Training_151_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_151_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_173",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_173/BraTS20_Training_173_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_173/BraTS20_Training_173_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_173_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_175",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_175/BraTS20_Training_175_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_175/BraTS20_Training_175_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_175_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_177",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_177/BraTS20_Training_177_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_177/BraTS20_Training_177_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_177_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_184",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_184/BraTS20_Training_184_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_184/BraTS20_Training_184_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_184_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_186",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_186/BraTS20_Training_186_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_186/BraTS20_Training_186_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_186_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_194",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_194/BraTS20_Training_194_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_194/BraTS20_Training_194_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_194_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_195",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_195/BraTS20_Training_195_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_195/BraTS20_Training_195_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_195_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_215",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_215/BraTS20_Training_215_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_215/BraTS20_Training_215_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_215_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_217",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_217/BraTS20_Training_217_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_217/BraTS20_Training_217_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_217_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_230",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_230/BraTS20_Training_230_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_230/BraTS20_Training_230_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_230_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_236",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_236/BraTS20_Training_236_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_236/BraTS20_Training_236_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_236_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_259",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_259/BraTS20_Training_259_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_259/BraTS20_Training_259_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_259_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_275",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_275/BraTS20_Training_275_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_275/BraTS20_Training_275_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_275_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_280",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_280/BraTS20_Training_280_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_280/BraTS20_Training_280_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_280_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_283",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_283/BraTS20_Training_283_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_283/BraTS20_Training_283_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_283_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_288",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_288/BraTS20_Training_288_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_288/BraTS20_Training_288_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_288_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_302",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_302/BraTS20_Training_302_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_302/BraTS20_Training_302_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_302_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_303",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_303/BraTS20_Training_303_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_303/BraTS20_Training_303_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_303_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_309",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_309/BraTS20_Training_309_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_309/BraTS20_Training_309_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_309_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_310",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_310/BraTS20_Training_310_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_310/BraTS20_Training_310_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_310_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_328",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_328/BraTS20_Training_328_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_328/BraTS20_Training_328_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_328_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_333",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_333/BraTS20_Training_333_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_333/BraTS20_Training_333_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_333_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_340",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_340/BraTS20_Training_340_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_340/BraTS20_Training_340_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_340_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_347",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_347/BraTS20_Training_347_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_347/BraTS20_Training_347_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_347_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_354",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_354/BraTS20_Training_354_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_354/BraTS20_Training_354_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_354_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_357",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_357/BraTS20_Training_357_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_357/BraTS20_Training_357_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_357_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_360",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_360/BraTS20_Training_360_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_360/BraTS20_Training_360_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_360_pred_wt.nii.gz"
+    },
+    {
+      "case_id": "BraTS20_Training_362",
+      "gt": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_362/BraTS20_Training_362_seg.nii",
+      "flair": "/content/brats2020_raw/BraTS2020_TrainingData/MICCAI_BraTS2020_TrainingData/BraTS20_Training_362/BraTS20_Training_362_flair.nii",
+      "prediction": "/content/drive/MyDrive/brats_final_segformer_b0/run02_min_delta_001/preds_test_3d/BraTS20_Training_362_pred_wt.nii.gz"
+    }
+  ]
+}

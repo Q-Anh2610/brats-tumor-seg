@@ -1,0 +1,45 @@
+{
+  "source_zip": "segformer_b0_run02_results_for_git.zip",
+  "source_zip_sha256": "6df6caf93afddab4795ba65b020a7db61afa4205dddb08c04249f1e1b154283d",
+  "original_file_count": 15,
+  "original_files_sha256": {
+    "results/segformer_b0/run02_min_delta_001/compute_cost.json": "582906d0e0d5ce66e66970b8e9d5185b7c5e22b8ab0a6b050c0fd7cc42113be9",
+    "results/segformer_b0/run02_min_delta_001/eval_test/figures/high_BraTS20_Training_112_ras_z069.png": "1fcc69bfb3b08e4ce8a9b061348db5a92b13ecd274cf62e390d7e251c7f8458d",
+    "results/segformer_b0/run02_min_delta_001/eval_test/figures/high_BraTS20_Training_347_ras_z101.png": "bcc5601c86a2b76cd08545e5c219cbe1418b92fdfd90b33e052782faaa28648a",
+    "results/segformer_b0/run02_min_delta_001/eval_test/figures/low_BraTS20_Training_048_ras_z051.png": "52c7ce6ce2db17e1324c58b0beafb2e29aba00c6a1a1e514365954438257f97f",
+    "results/segformer_b0/run02_min_delta_001/eval_test/figures/low_BraTS20_Training_058_ras_z063.png": "c767012e1007fcfd79df76d2eebe26fdc2e30557e07eb64a2e8b2f310260a458",
+    "results/segformer_b0/run02_min_delta_001/eval_test/figures/median_BraTS20_Training_186_ras_z077.png": "c84c64cc523d84bba5ffd6733b81b12e38370f74a34639b9a643aea95168cc7d",
+    "results/segformer_b0/run02_min_delta_001/eval_test/figures/median_BraTS20_Training_215_ras_z061.png": "a3741cb6a37ca88483060b9a98b29fa1d3bb7fa5a7b8073f89ca17bc20daf124",
+    "results/segformer_b0/run02_min_delta_001/eval_test/figures/selection.json": "08de943210f837209f92bd64de8ffa5150fecaa883b150efb45ee0230a690367",
+    "results/segformer_b0/run02_min_delta_001/eval_test/per_case.csv": "c443841812be989fd95f5a31902abc532bf3306ab4c5f153d21c867c48447a3b",
+    "results/segformer_b0/run02_min_delta_001/eval_test/run_manifest.json": "2ebb8ff4f566a25fb5d2bf3ab9e1973c8ef03640c235678f404c7f5b73d39179",
+    "results/segformer_b0/run02_min_delta_001/eval_test/summary.csv": "5cbb1b28f6f6e2349b5e378371f3b11ac5e997dc9d68baf5b8179f97bc6b96df",
+    "results/segformer_b0/run02_min_delta_001/input_checks/inputs_checked.json": "be6c16dcbf232ac4f52fed6c5e785d68bdd8987acf9c198c7b98b6968ede5ebd",
+    "results/segformer_b0/run02_min_delta_001/preds_test_3d/pred_summary_test.csv": "adf87d9a8047cb0c41d75216a0a616b1c4b9d215f7778ed92980fd271d18832a",
+    "results/segformer_b0/run02_min_delta_001/training_curves.png": "a01eb2b1c0e1e110cda168c5a4ff83ce2104d95fef092aab94c5910fb0e619cf",
+    "results/segformer_b0/run02_min_delta_001/training_history.csv": "e88f4337210dfb40e6e820ceef959b4dfc1e16c963f6acbe16abd1d68fcc047d"
+  },
+  "checks_passed": [
+    "ZIP CRC, safe paths and PNG integrity",
+    "55 unique case IDs in metrics, quick prediction summary, manifest and input check",
+    "Summary mean and sample SD recomputed from per_case.csv, ddof=1",
+    "21 logged epochs, best epoch 11, recorded seconds and early-stop counter",
+    "Evaluation split recovered byte-for-byte from recorded Git commit, SHA256 matches evaluation manifest",
+    "Same 55 test patients, raw GT hashes, shapes and spacing across U-Net++ 2D, SegFormer-B0 and TransUNet"
+  ],
+  "evaluation_split_reference": {
+    "git_object": "40280f042f98d402148bb263e1fbb6478b8da769:configs/splits.json",
+    "sha256": "90119e833025c43fc827aecc04fe79687850b88ef15eb8ed39df5dd4986a4c3b",
+    "file": "provenance/evaluation_splits_from_recorded_commit.json",
+    "scope": "Recovered evaluation split reference. Not a claimed original training-run config snapshot."
+  },
+  "limitations": [
+    "Checkpoint and prediction NIfTI are absent, metrics were not recomputed from volumes.",
+    "No config_used.yaml, training split snapshot, environment.json or separate inference_cost.json in supplied ZIP.",
+    "Training VRAM is null and remains unknown. Inference VRAM is not training VRAM.",
+    "No Africa result or encoder feature CSV in this ZIP.",
+    "Only seed 42, no between-training-seed stability claim.",
+    "Training time scopes and batch sizes differ between models. U-Net++ inference cost is not recorded.",
+    "U-Net++ evaluation used assume_unknown_mm=true for prediction headers. Saved GT hashes and numeric spacing match the other models."
+  ]
+}
