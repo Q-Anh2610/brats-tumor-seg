@@ -1,0 +1,24 @@
+{
+  "scope": "member_B_statistics_and_domain_shift",
+  "files": {
+    "README_RESULTS.md": "2feed71711d3346a4954ebb99afd7bc5c5562f2ce432c468ea1281ef8dcab095",
+    "africa_feature_correlations.csv": "3c48fd31687401ed0d24e771fdf51677f9c67663c9a90bb2f6b19e87ebf94c59",
+    "africa_features_and_scores.csv": "57b71611497073ca1e7f279995390f7fbef32b7e3a7580cd8f10dab7834a9e42",
+    "analysis_manifest.json": "95b2a2c75c5f09a71dd7f84d1820b2ba3f8b230b4fef1282c6a8ab2979922c24",
+    "encoder_pca_metadata.json": "6526aaf7aaa4d2cdefe57cb4ba226dc7eb95a188328b6e54c5d860b29ec254d5",
+    "encoder_pca_scores.csv": "650bb7e7da5ea28d8b33eda6a358e5f5470214f1684a4ad5134bf850734a4229",
+    "encoder_pca_transform.csv": "465a5dbfb75e9a35069cd00e5d3de478f25019de0f3eaaed12769af19209da75",
+    "encoder_tsne_metadata.json": "e9b77376c5fe06313750d2198e10d52044f5181086807aa667740ac30309a145",
+    "encoder_tsne_scores.csv": "7c1356f822e2551fea5e0bfb466dd33f02b16fbf7693faa08a5265c3482015f1",
+    "figures/africa_flair_vs_dice.png": "d02fe161007cbeeaba939602ed05552798b3f6801f7e6c8892581b116bc3f6bc",
+    "figures/africa_metrics.png": "b671e9e915f5efb12f61790779863533fc3b85203373b72fbf9bdb88d3109b0d",
+    "figures/africa_volume_vs_dice.png": "1e73a56dca3a7e4adb2fcb2cf09771ad84d277afb800aa570fef82ce58d2bfe0",
+    "figures/encoder_pca.png": "c71b931f08e33bdbde1aca3b319f5e972497259474e2de8315aab43f801cbcc0",
+    "figures/encoder_tsne.png": "a9f95e9a401da793462bd0c79507ce04e9c178e20b32d21e92cc01428261c1f0",
+    "figures/test55_metrics.png": "19be6677560a1071da2f72590d037c2c9705a7fd38c237cba2b506042dc5707f",
+    "wilcoxon_africa_lcc_exploratory.csv": "0d0a6c8d14bebf23a5a36ce8c469dcb53ec3fa0c3e8912e9fd7a46cc11c29253",
+    "wilcoxon_africa_member_b.csv": "7d847c46e8991763585f842c3dd7135f5bbf98ca715be0d5739e0eac64e4eb15",
+    "wilcoxon_loss.csv": "90d4f4b8c8bfb46fa23afee7089d182c435fd522d7ae705989b4157e99237d00",
+    "wilcoxon_test55.csv": "553c799189ea68b4dfc6bc3b492d708e6d3d063c74f7b2d5fa03e4c070131e7d"
+  }
+}

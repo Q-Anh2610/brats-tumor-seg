@@ -62,3 +62,11 @@ PCA không fit Africa và p hoán vị Spearman trên bài toán nhỏ có đáp
 analysis_manifest.json ghi nguồn, hash byte và hash chuẩn hóa LF, phiên bản thư viện,
 seed, số hoán vị và hash code. Phần README_RESULTS.md kèm kết quả ghi nguồn tài liệu
 phương pháp cùng tên mục, các trang tài liệu này không đánh số trang.
+
+
+## Phiên Colab đã được thực hiện
+
+Thu Huyền đã chạy đủ năm ô của notebook, kết quả lưu trong
+results/final_comparison/run_20270102_094527_674796/. Review ghi hash ZIP, notebook, file xuất và
+đối chiếu hash đầu vào cùng số liệu thống kê. Bản notebook trên Git giữ sạch output
+vì source code không thay đổi.

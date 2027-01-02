@@ -1,0 +1,10 @@
+{
+  "fit_scope": "Joint 201-case exploratory visualization, no out-of-sample inference claim",
+  "pre_pca_fit_scope": "source test 55 only",
+  "pre_pca_components": 50,
+  "perplexity": 30,
+  "max_iter": 1000,
+  "seed": 42,
+  "init": "pca",
+  "learning_rate": "auto"
+}

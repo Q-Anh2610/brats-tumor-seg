@@ -1,0 +1,9 @@
+{
+  "run": "run_20270102_094527_674796",
+  "source_zip": "final_analysis_20270102_094527_674796.zip",
+  "source_zip_sha256": "2c86750085eaaa169e85caeb371d9f08b2e714b77f92e093474f0daf0f778591",
+  "notebook": "notebooks/B_domain_shift_wilcoxon.ipynb",
+  "findings": "run_20270102_094527_674796/KEY_FINDINGS.md",
+  "manifest": "run_20270102_094527_674796/analysis_manifest.json",
+  "note": "User-executed Colab run, use tables and figures from this same folder when writing the report."
+}

@@ -65,3 +65,15 @@ không hữu hạn và giới hạn fit PCA trên 55 source test vectors.
 Code tái lập: src/analysis/stats_and_domain.py. Notebook CPU:
 notebooks/B_domain_shift_wilcoxon.ipynb. Không cần tải MRI hoặc train lại mô hình.
 U-Net++ Africa +LCC chỉ có trong bảng thăm dò riêng vì khác hậu xử lý.
+
+
+## Phiên Colab Thu Huyền đã chạy
+
+Kết quả người thực hiện chạy lại trên Colab nằm tại [run_20270102_094527_674796/KEY_FINDINGS.md](run_20270102_094527_674796/KEY_FINDINGS.md).
+Notebook chạy đủ năm ô, code khớp bản Git và các kiểm định thống kê khớp phiên kiểm tra
+CPU trước đó. Dùng bảng và hình trong cùng thư mục này khi viết báo cáo, không ghép
+hình t-SNE từ các phiên thư viện khác nhau.
+
+LATEST_USER_RUN.json chỉ đến phiên này. Kết quả statistics_domain_run01 vẫn giữ làm
+bản kiểm tra tham chiếu, không bị ghi đè. Hai phiên dùng cùng dữ liệu và seed phân tích,
+nhưng không phải hai seed huấn luyện hoặc hai thí nghiệm độc lập.

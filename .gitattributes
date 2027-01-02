@@ -5,3 +5,4 @@ results/africa_external_eval/transunet/run02_seed42/** -text -whitespace
 results/segformer_b0/** -text -whitespace
 results/africa_external_eval/segformer_b0/** -text -whitespace
 results/final_comparison/statistics_domain_run01/** -text -whitespace
+results/final_comparison/run_20270102_094527_674796/** -text -whitespace
