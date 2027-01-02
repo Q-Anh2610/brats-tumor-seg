@@ -1,0 +1,83 @@
+project:
+  name: brats-tumor-seg
+  seed: 42
+data:
+  dataset_name: BraTS2020
+  channel_order:
+  - t1
+  - t1ce
+  - t2
+  - flair
+  africa_channel_order:
+  - t1n
+  - t1c
+  - t2w
+  - t2f
+  wt_labels_brats2020:
+  - 1
+  - 2
+  - 4
+  image_size: 224
+  crop_margin_xy: 5
+  zscore_eps: 1.0e-08
+  interpolation:
+    image: bilinear
+    mask: nearest
+    align_corners: false
+splits:
+  seed: 42
+  ratios:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+  splits_file: /content/drive/MyDrive/brats_final_transunet/run02_seed42/splits_used.json
+augmentation:
+  horizontal_flip_p: 0.5
+  vertical_flip_p: 0.5
+  affine:
+    scale:
+    - 0.9
+    - 1.1
+    translate_percent:
+    - -0.05
+    - 0.05
+    rotate:
+    - -15
+    - 15
+    p: 0.5
+  intensity:
+    brightness_contrast_range:
+    - 0.9
+    - 1.1
+    brightness_contrast_p: 0.3
+    gaussian_noise_std:
+    - 0.01
+    - 0.05
+    gaussian_noise_p: 0.2
+model:
+  name: transunet
+  encoder_name: vit_base_r50_s16_224.orig_in21k
+  pretrained: true
+  pretraining_dataset: ImageNet-21k
+  in_channels: 4
+  classes: 1
+loss:
+  name: dice
+  bce_weight: 0.0
+  dice_weight: 1.0
+  dice_smooth: 1.0e-05
+training:
+  epochs: 50
+  batch_size: 4
+  optimizer: AdamW
+  lr: 0.0003
+  weight_decay: 0.0001
+  scheduler: CosineAnnealingLR
+  early_stopping_patience: 10
+  early_stopping_min_delta: 0.001
+  amp: true
+  num_workers: 2
+  train_neg_slice_ratio: 0.5
+evaluation:
+  threshold: 0.5
+  hd95_connectivity: 6

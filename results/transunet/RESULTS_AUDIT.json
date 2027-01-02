@@ -1,0 +1,114 @@
+{
+  "archives": {
+    "main": {
+      "filename": "transunet_results_for_git.zip",
+      "sha256": "02f3b26b05e4bce06c50d00142692204a36790239611e355cf05f1e7abbe9c85",
+      "prefix": "results/transunet/run02_seed42",
+      "file_count": 21
+    },
+    "dice": {
+      "filename": "transunet_results_20270102_074059_615479.zip",
+      "sha256": "c6b3461a56aed2d0d7cae149ffef4aacbd59a51e287bb904cf7da38fc549b1f4",
+      "prefix": "results/transunet/dice_only_seed42",
+      "file_count": 21
+    },
+    "africa": {
+      "filename": "transunet_africa_20270102_081321_164594.zip",
+      "sha256": "60b858a2455c0685cdf0182be0f0f2e4412bd3f143b8bbfc1870b1054ab3f59f",
+      "prefix": "results/africa_external_eval/transunet/run02_seed42",
+      "file_count": 9
+    }
+  },
+  "checks": [
+    "main: ZIP CRC, export SHA256, test IDs, saved split, summaries recomputed with ddof=1, training history, feature dimensions, and PNG integrity passed",
+    "dice: ZIP CRC, export SHA256, test IDs, saved split, summaries recomputed with ddof=1, training history, feature dimensions, and PNG integrity passed",
+    "Africa: 146 unique case IDs, cohorts 95/51, recomputed rounded summaries, empty-mask convention, feature IDs/dimensions, same main checkpoint and training config, PNG integrity passed"
+  ],
+  "limitations": [
+    "CSV summaries and archive integrity checked locally. Original NIfTI masks, raw GT and checkpoints are not in these ZIP files, so metrics were not rerun from volumes.",
+    "Africa GT restored nearest from NPZ 224. It is not a direct raw NIfTI GT evaluation.",
+    "Loss comparison uses one training seed, no between-seed stability claim."
+  ],
+  "main": {
+    "run": "run02_seed42",
+    "seed": 42,
+    "loss": "bce_plus_soft_dice",
+    "epochs": 32,
+    "best_epoch": 30,
+    "dice_mean": "0.8994857383593817",
+    "dice_sd": "0.06847868454049584",
+    "iou_mean": "0.8235745867061763",
+    "hd95_mean_mm": "12.17061745578878"
+  },
+  "dice": {
+    "run": "dice_only_seed42",
+    "seed": 42,
+    "loss": "dice",
+    "epochs": 15,
+    "best_epoch": 5,
+    "dice_mean": "0.879617657833831",
+    "dice_sd": "0.09365009307296196",
+    "iou_mean": "0.7953054696948244",
+    "hd95_mean_mm": "18.545654952322312"
+  },
+  "africa": {
+    "summary": [
+      {
+        "cohort": "Africa_95_Glioma",
+        "n_cases": "95",
+        "n_pred_empty": "1",
+        "n_hd95_finite": "94",
+        "dice_mean": "0.84351",
+        "dice_sd": "0.13522",
+        "dice_median": "0.88877",
+        "iou_mean": "0.74706",
+        "iou_sd": "0.15625",
+        "hd95_mean_all": "inf",
+        "hd95_sd_all": "N/A",
+        "hd95_mean_finite": "12.246",
+        "hd95_sd_finite": "14.706",
+        "hd95_median_finite": "5.958"
+      },
+      {
+        "cohort": "Africa_51_OtherNeoplasms",
+        "n_cases": "51",
+        "n_pred_empty": "0",
+        "n_hd95_finite": "51",
+        "dice_mean": "0.70545",
+        "dice_sd": "0.24364",
+        "dice_median": "0.81199",
+        "iou_mean": "0.58912",
+        "iou_sd": "0.24281",
+        "hd95_mean_all": "24.057",
+        "hd95_sd_all": "23.12",
+        "hd95_mean_finite": "24.057",
+        "hd95_sd_finite": "23.12",
+        "hd95_median_finite": "14.799"
+      },
+      {
+        "cohort": "Africa_All_146",
+        "n_cases": "146",
+        "n_pred_empty": "1",
+        "n_hd95_finite": "145",
+        "dice_mean": "0.79528",
+        "dice_sd": "0.19153",
+        "dice_median": "0.86911",
+        "iou_mean": "0.69189",
+        "iou_sd": "0.20461",
+        "hd95_mean_all": "inf",
+        "hd95_sd_all": "N/A",
+        "hd95_mean_finite": "16.4",
+        "hd95_sd_finite": "18.903",
+        "hd95_median_finite": "7.55"
+      }
+    ],
+    "empty_prediction_cases": [
+      "BraTS-SSA-00215-000"
+    ]
+  },
+  "loss_comparison": {
+    "dice_mean_main_minus_dice_only": 0.01986808052555078,
+    "iou_mean_main_minus_dice_only": 0.02826911701135193,
+    "hd95_mean_mm_main_minus_dice_only": -6.375037496533533
+  }
+}

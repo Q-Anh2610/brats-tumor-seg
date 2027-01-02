@@ -1,0 +1,4 @@
+# Preserve exported bytes, including original CSV line endings, for SHA256 manifests.
+results/transunet/run02_seed42/** -text -whitespace
+results/transunet/dice_only_seed42/** -text -whitespace
+results/africa_external_eval/transunet/run02_seed42/** -text -whitespace

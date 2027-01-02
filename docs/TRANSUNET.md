@@ -1,7 +1,9 @@
 # TransUNet R50–ViT-B/16 cho phân đoạn Whole Tumor
 
 Code chuẩn bị theo `docs/QUY_TRINH_PHOI_HOP_CUOI_KY.md` trên nhánh main tại
-`eb6c415276806df71098a6344e68acb7b754e6e4`. Chưa có kết quả thực nghiệm BraTS thật.
+`eb6c415276806df71098a6344e68acb7b754e6e4`. Kết quả thực nghiệm đã được bổ sung
+trong [results/transunet](../results/transunet/README.md), gồm phiên chính, ablation
+Dice thuần và kiểm thử Africa. Xem phạm vi kiểm tra và hạn chế nguồn GT Africa ở đó.
 
 ## Kiến trúc
 
