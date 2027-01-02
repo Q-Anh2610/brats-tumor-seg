@@ -91,3 +91,25 @@ Kiểm thử điều kiện dừng không cần GPU hay dữ liệu:
 ```bash
 python -m unittest discover -s tests -p "test_segformer_early_stopping.py" -v
 ```
+
+
+## Kiểm thử ngoài nguồn BraTS-Africa
+
+Mở [B_test_segformer_africa.ipynb](../notebooks/B_test_segformer_africa.ipynb) trên Colab,
+chọn GPU T4/L4 và chạy lần lượt sáu ô. Notebook dùng best checkpoint tại
+`MyDrive/brats_final_segformer_b0/run02_min_delta_001/best_model.pth`, không train lại.
+Nếu dữ liệu Africa còn trong runtime thì dùng lại, nếu thiếu thì tải từ Kaggle.
+
+Notebook tạo danh sách riêng cho 146 ca để module predict hiện có đọc qua khóa `test`,
+không thay `configs/splits.json`. Kết quả chia 95 Glioma và 51 u khác, kiểm tra hình học
+trước khi chấm, lưu vào thư mục mới có timestamp và xuất ZIP nhỏ để tải xuống.
+Khi đưa lên Git, giải nén ZIP rồi thêm từng file kết quả, không commit file ZIP.
+
+GT Africa khôi phục nearest từ NPZ 224, chưa đối chiếu trực tiếp GT NIfTI gốc.
+Giữ HD95 vô hạn nếu có mask rỗng. Chi phí ghi trong notebook là thời gian toàn bộ
+tiến trình predict, không so trực tiếp với thời gian forward riêng. Notebook chưa
+trích xuất đặc trưng encoder cho PCA/t-SNE.
+
+Đã kiểm tra cú pháp các ô, các cờ CLI và chạy predict bằng mạng SegFormer thật trên
+CPU với checkpoint chưa train cùng dữ liệu giả mang ID Africa. Kiểm tra này xác nhận
+luồng danh sách ca, khôi phục lưới và đơn vị mm, không phải kết quả kiểm thử Africa thật.
